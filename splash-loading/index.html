@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>fansai — 精致半调圆点 · 蓝银黑白灰先锋开屏预览（5s）</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stage: #05070a;
+      --pure-black: #030508;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 18%, #111922 0%, #05070a 72%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+      color: #e6f0f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 32px;
+      gap: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .toolbar button {
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #edf3f8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .toolbar button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .toolbar button:active {
+      transform: scale(0.96);
+    }
+
+    .toolbar button.primary {
+      background: linear-gradient(135deg, #e8f1f8 0%, #6cbcf5 100%);
+      color: #060b12;
+    }
+
+    .toolbar button.primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .time-pill {
+      font-variant-numeric: tabular-nums;
+      color: #a9bac9;
+      font-size: 12px;
+      min-width: 92px;
+      text-align: center;
+    }
+
+    .phase-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #bfe0f7;
+      background: rgba(130, 194, 244, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    /* 手机预览外壳 */
+    .phone-frame {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      max-width: 100%;
+      max-height: calc(100vh - 110px);
+      aspect-ratio: 390 / 844;
+      border-radius: 48px;
+      background: var(--pure-black);
+      box-shadow:
+        0 32px 96px rgba(0, 0, 0, 0.8),
+        0 0 0 10px #161b22,
+        0 0 0 12px rgba(210, 224, 238, 0.1);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 顶部状态栏 */
+    .status-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 40;
+      pointer-events: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #eef5fb;
+      transition: color 0.18s ease;
+    }
+
+    .status-bar.light-mode {
+      color: #0e1720;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 116px;
+      height: 32px;
+      background: #000;
+      border-radius: 20px;
+    }
+
+    #pixelCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+    }
+
+    /* 顶部 + 底部随节奏动态变色的柔和氛围灯（零竖线、零硬边） */
+    .optical-ambient {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      background: #06090e;
+      will-change: opacity;
+    }
+
+    .mood-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(52px);
+      will-change: transform, opacity, background;
+      transition: background 0.28s ease;
+    }
+
+    .mood-top {
+      top: -100px;
+      left: -40px;
+      right: -40px;
+      height: 340px;
+      opacity: 0.85;
+    }
+
+    .mood-bottom {
+      bottom: -110px;
+      left: -30px;
+      right: -30px;
+      height: 320px;
+      opacity: 0.78;
+    }
+
+    .mood-side {
+      top: 30%;
+      left: 50%;
+      width: 340px;
+      height: 240px;
+      margin-left: -170px;
+      opacity: 0.36;
+      filter: blur(64px);
+    }
+
+    /* 落尾：无白边全蓝官方背景原图 + 完整恢复的毛玻璃登录 UI 卡片 */
+    .login-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+      overflow: hidden;
+    }
+
+    .login-layer.interactive {
+      pointer-events: auto;
+    }
+
+    .login-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 精准叠回原登录页半透明毛玻璃登录卡片 UI（上移以完整露出底部人物与电脑剪影） */
+    .login-card-wrap {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      top: 33.8%;
+      z-index: 5;
+    }
+
+    .login-card {
+      background: rgba(196, 232, 249, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 16px 38px rgba(18, 84, 128, 0.14);
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #162838;
+      margin-bottom: 6px;
+    }
+
+    .field-box {
+      height: 42px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(35, 118, 178, 0.42);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 13px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      color: #162430;
+    }
+
+    .field-box.active {
+      border-color: #217bb8;
+      background: #ffffff;
+    }
+
+    .field-box.placeholder {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: transparent;
+      color: #7c92a4;
+    }
+
+    .field-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: #1e374b;
+      margin: 2px 2px 14px;
+    }
+
+    .check-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .check-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: #227cc0;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .login-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      background: #0f1318;
+      color: #5eead4;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: none;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    /* 录屏导出模式（?export=1）：纯 390x844 真机满屏，无工具条与外框 */
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      background: #06090e;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    body.export-mode .toolbar,
+    body.export-mode .scrubber-wrap {
+      display: none !important;
+    }
+
+    body.export-mode .phone-frame {
+      width: 390px;
+      height: 844px;
+      max-height: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .scrubber-wrap {
+      width: 390px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scrubber {
+      flex: 1;
+      accent-color: #6cbcf5;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button id="btnReplay" class="primary">↻ 重播 5s 开屏</button>
+    <button id="btnToggle">⏸ 暂停</button>
+    <span id="phaseTag" class="phase-tag">精密半调 · DATA</span>
+    <span id="timePill" class="time-pill">0.00s / 5.00s</span>
+  </div>
+
+  <div class="phone-frame" id="phoneFrame">
+    <div class="status-bar" id="statusBar">
+      <span>15:18</span>
+      <div class="dynamic-island"></div>
+      <span>5G 73%</span>
+    </div>
+
+    <!-- 随节奏动态变色的顶部与底部柔和氛围灯（零竖线） -->
+    <div class="optical-ambient" id="opticalAmbient">
+      <div class="mood-glow mood-top" id="moodTop"></div>
+      <div class="mood-glow mood-side" id="moodMid"></div>
+      <div class="mood-glow mood-bottom" id="moodBottom"></div>
+    </div>
+
+    <canvas id="pixelCanvas"></canvas>
+
+    <!-- 落尾：无白边官方纯蓝点阵原图 + 恢复完整登录卡片 UI -->
+    <div class="login-layer" id="loginLayer">
+      <img class="login-bg-img" src="./login-bg.png" alt="Build with Fansai Data" />
+      <div class="login-card-wrap">
+        <div class="login-card">
+          <div class="field-label">管理员账号</div>
+          <div class="field-box active">
+            <div class="field-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A9AA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <span>kora.yuan@fscity.art</span>
+            </div>
+          </div>
+
+          <div class="field-label">密码</div>
+          <div class="field-box placeholder">
+            <div class="field-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A9AA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span>请输入密码</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A9AA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          </div>
+
+          <div class="form-row">
+            <div class="check-wrap">
+              <span class="check-box">✓</span>
+              <span>记住我</span>
+            </div>
+            <span>忘记密码?</span>
+          </div>
+
+          <button class="login-btn" type="button">登录</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scrubber-wrap">
+    <input id="scrubber" class="scrubber" type="range" min="0" max="6000" value="0" step="10" />
+  </div>
+
+  <script>
+    const DURATION = 6000;
+    if (new URLSearchParams(location.search).get('export') === '1') {
+      document.body.classList.add('export-mode');
+    }
+    const canvas = document.getElementById('pixelCanvas');
+    const ctx = canvas.getContext('2d');
+    const phoneFrame = document.getElementById('phoneFrame');
+    const statusBar = document.getElementById('statusBar');
+    const loginLayer = document.getElementById('loginLayer');
+    const opticalAmbient = document.getElementById('opticalAmbient');
+    const moodTop = document.getElementById('moodTop');
+    const moodMid = document.getElementById('moodMid');
+    const moodBottom = document.getElementById('moodBottom');
+    let lastMoodKey = '';
+
+    const btnReplay = document.getElementById('btnReplay');
+    const btnToggle = document.getElementById('btnToggle');
+    const phaseTag = document.getElementById('phaseTag');
+    const timePill = document.getElementById('timePill');
+    const scrubber = document.getElementById('scrubber');
+
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const norm = (t, start, end) => clamp((t - start) / (end - start));
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    // 精致锐利版官方「fansai」点阵掩码（72 x 23，极高工业精密感，不憨不圆钝）
+    const OFFICIAL_FANSAI_MASK = [
+      '000001110000000000000000000000000000000000000000000000000000000000000000',
+      '000111110000000000000000000000000000000000000000000000000000000000000000',
+      '001111110000000000000000000000000000000000000000000000000000000000000000',
+      '011111100000000000000000000000000000000000000000000000000000000000000000',
+      '011110000000000000000000000000000000000000000000000000000000000000000000',
+      '111100000000000000000000000000000000000000000000000000000000000000000000',
+      '111000000000000000000000000000000000000000000000000000000000000000000000',
+      '111000000000000000000000000000000000000000000000000000000000000000000000',
+      '111111110000011111110111000000111111000000001111100000000111111101110111',
+      '111111110000111111111111000011111111110000011111110000011111111111110111',
+      '111111110001111111111111000111111111111000111111111000111111111111110111',
+      '111000000011111000111111000111100001111100111100110000111100001111110111',
+      '111000000111100000001111001111000000111100111000000001111000000011110111',
+      '111000000111100000001111001110000000011110111100000001110000000011110111',
+      '111000000111000000000111001110000000011110111111100001110000000011110111',
+      '111000000111000000000111001110000000011110011111110001110000000001110111',
+      '111000000111000000000111001110000000011110001111111001110000000011110111',
+      '111000000111100000001111001110000000011110000001111001110000000011110111',
+      '111000000011100000001111001110000000011110000000111001111000000111110111',
+      '111000000011111000111111001110000000011110011100111000111100001111110111',
+      '111000000001111111111111001110000000011110111111111000111111111111110111',
+      '111000000000111111111111001110000000011110011111110000011111111111110111',
+      '111000000000011111110111001110000000011110001111100000000111111001110111',
+    ];
+
+    // 高级冷调「蓝 × 银 × 黑 × 白 × 灰」渐进金属光影色盘（彻底去除荧光玩具绿！）
+    // 参数 lum (0 ~ 1) 控制从深钛灰 -> 冷银灰 -> 冰川蓝 -> 液态亮银 -> 镜面纯白的高级冷调渐变
+    function sampleSilverBlueTone(lum, blueBias = 0.35) {
+      const t = clamp(lum, 0, 1);
+      // 在冷灰银与高级冰川蓝之间做克制混合
+      let r, g, b;
+      if (t < 0.35) {
+        const k = t / 0.35;
+        // 深钛灰 (#293440) -> 冷钢蓝灰 (#527292)
+        r = lerp(41, lerp(88, 56, blueBias), k);
+        g = lerp(52, lerp(102, 118, blueBias), k);
+        b = lerp(64, lerp(118, 178, blueBias), k);
+      } else if (t < 0.72) {
+        const k = (t - 0.35) / 0.37;
+        // 冷钢蓝灰 -> 液态冷银 / 冰川蓝 (#B8CBE0 / #5CB8F6)
+        r = lerp(lerp(88, 56, blueBias), lerp(196, 112, blueBias), k);
+        g = lerp(lerp(102, 118, blueBias), lerp(210, 194, blueBias), k);
+        b = lerp(lerp(118, 178, blueBias), lerp(224, 248, blueBias), k);
+      } else {
+        const k = (t - 0.72) / 0.28;
+        // 液态银蓝 -> 镜面纯白银 (#F6FAFD)
+        r = lerp(lerp(196, 112, blueBias), 246, k);
+        g = lerp(lerp(210, 194, blueBias), 250, k);
+        b = lerp(lerp(224, 248, blueBias), 253, k);
+      }
+      return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
+    }
+
+    let W = 390;
+    let H = 844;
+    let wordDotSets = {};
+    let unifiedGrid = []; // 全屏精致微圆点网格（间距 8.0px，靠 Halftone 半径精细变化做高级光影）
+    let matrixDots = [];
+
+    function fillDot(x, y, r) {
+      if (r <= 0.1) return;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 按与官方 fansai 完全一致的精致 72x23 网格栅格化 AI 极简单词
+    function rasterizeWordToDots(word, cx, cy, pStep) {
+      const cols = 72;
+      const rows = 23;
+      const off = document.createElement('canvas');
+      off.width = cols;
+      off.height = rows;
+      const octx = off.getContext('2d');
+      octx.clearRect(0, 0, cols, rows);
+      octx.fillStyle = '#FFFFFF';
+      octx.textAlign = 'center';
+      octx.textBaseline = 'middle';
+      const fontSize = word.length <= 3 ? 21.5 : 19.5;
+      octx.font = `900 ${fontSize}px "Satoshi", "Satoshi-Black", "Satoshi Black", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif`;
+      octx.fillText(word, cols / 2, rows / 2 + 1);
+
+      const img = octx.getImageData(0, 0, cols, rows).data;
+      const startX = cx - ((cols - 1) * pStep) / 2;
+      const startY = cy - ((rows - 1) * pStep) / 2;
+      const dots = [];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (img[(r * cols + c) * 4 + 3] > 115) {
+            dots.push({
+              dx: startX + c * pStep - cx,
+              dy: startY + r * pStep - cy,
+              r,
+              c,
+              u: c / cols,
+              v: r / rows,
+              isAccent: c >= 46,
+            });
+          }
+        }
+      }
+      return dots;
+    }
+
+    // 上块 6 种「精密半调光影（Halftone）」抽象天体与光学几何体
+    // 返回 { lum: 0~1 光影明度, blueBias: 0~1 冰蓝占比 }，由半调半径精细表达立体质感！
+    function evalTopHalftone(x, y, cx, cy, shapeId) {
+      const pCx = cx + 38;
+      const pCy = cy - 208;
+      const rx = x - pCx;
+      const ry = y - pCy;
+      const d = Math.hypot(rx, ry);
+
+      if (shapeId === 0) {
+        // 0: 3D 半调光影行星 + 倾斜光学环面（真实球面受光渐变，高级精密！）
+        const ang = -0.34;
+        const ex = rx * Math.cos(ang) - ry * Math.sin(ang);
+        const ey = rx * Math.sin(ang) + ry * Math.cos(ang);
+        const ringBand = Math.abs(Math.hypot(ex / 96, ey / 25) - 1);
+        if (d <= 46) {
+          // 球面法线受光（左上冷白银高光 -> 右下深钛蓝暗面）
+          const nz = Math.sqrt(Math.max(0, 1 - (d / 46) * (d / 46)));
+          const light = clamp((-rx / 46) * 0.55 + (-ry / 46) * 0.55 + nz * 0.65, 0.08, 1);
+          return { lum: light, blueBias: lerp(0.75, 0.15, light) };
+        }
+        if (ringBand < 0.24) {
+          const bandFade = 1 - ringBand / 0.24;
+          const lum = clamp((ey > 0 ? 0.78 : 0.36) * (0.5 + 0.5 * bandFade), 0.15, 0.92);
+          return { lum, blueBias: ey > 0 ? 0.65 : 0.25 };
+        }
+      } else if (shapeId === 1) {
+        // 1: 精密日食双球交叠（纯银亮球与冰蓝暗球半调交融）
+        const d1 = Math.hypot(rx + 22, ry + 6);
+        const d2 = Math.hypot(rx - 22, ry - 6);
+        if (d1 <= 44 && d2 <= 44) {
+          return { lum: 0.96, blueBias: 0.2 };
+        }
+        if (d1 <= 44) {
+          const lum = clamp(1 - d1 / 52, 0.2, 0.88);
+          return { lum, blueBias: 0.1 }; // 纯冷银灰球
+        }
+        if (d2 <= 44) {
+          const lum = clamp(1 - d2 / 52, 0.2, 0.85);
+          return { lum, blueBias: 0.82 }; // 高级冰川蓝球
+        }
+      } else if (shapeId === 2) {
+        // 2: 精密光学干涉同心环面（柔和半调光波，非生硬细线）
+        if (d <= 74) {
+          const wave = (Math.cos(d * 0.16) + 1) * 0.5;
+          const falloff = clamp(1 - d / 76, 0, 1);
+          const lum = wave * falloff;
+          if (lum > 0.18) {
+            return { lum: clamp(lum * 1.05, 0.18, 0.96), blueBias: 0.48 };
+          }
+        }
+      } else if (shapeId === 3) {
+        // 3: 精密金属棱镜菱面（左上亮白银、右下深冰蓝的立体切面）
+        const m = Math.abs(rx * 0.85) + Math.abs(ry);
+        if (m <= 60) {
+          const facet = rx < 0 ? (ry < 0 ? 0.92 : 0.58) : (ry < 0 ? 0.72 : 0.34);
+          const edge = clamp(1 - m / 68, 0.35, 1);
+          return { lum: clamp(facet * edge, 0.18, 0.96), blueBias: rx > 0 ? 0.75 : 0.18 };
+        }
+      } else if (shapeId === 4) {
+        // 4: 精密斜切金属光带（3 道带银蓝渐变的平行面性光束）
+        const ang = -0.58;
+        const ux = rx * Math.cos(ang) - ry * Math.sin(ang);
+        const uy = rx * Math.sin(ang) + ry * Math.cos(ang);
+        const b1 = Math.abs(uy + 30) <= 9 && ux >= -72 && ux <= 34;
+        const b2 = Math.abs(uy) <= 11 && ux >= -48 && ux <= 76;
+        const b3 = Math.abs(uy - 30) <= 9 && ux >= -82 && ux <= 16;
+        if (b1 || b2 || b3) {
+          const grad = clamp((ux + 80) / 150, 0.15, 1);
+          return { lum: b2 ? clamp(grad + 0.18, 0.25, 0.98) : grad * 0.82, blueBias: b2 ? 0.6 : 0.22 };
+        }
+      } else if (shapeId === 5) {
+        // 5: 极简光晕新月面（平滑半调衰减，高级冷银）
+        const dCut = Math.hypot(rx - 22, ry + 10);
+        if (d <= 52 && dCut > 38) {
+          const lum = clamp((dCut - 38) / 28, 0.25, 0.98);
+          return { lum, blueBias: lerp(0.65, 0.12, lum) };
+        }
+      } else if (shapeId === 6) {
+        // 6: 精密四叶光学星体（双正交椭圆实心交汇，零重复）
+        const e1 = Math.hypot(rx / 72, ry / 20);
+        const e2 = Math.hypot(rx / 20, ry / 64);
+        const m = Math.min(e1, e2);
+        if (m <= 1) {
+          const lum = clamp(1.05 - m * 0.8, 0.2, 0.98);
+          return { lum, blueBias: e1 < e2 ? 0.22 : 0.72 };
+        }
+      } else if (shapeId === 7) {
+        // 7: 精密受光棱锥 / 阶梯三角切面
+        if (ry >= -54 && ry <= 48) {
+          const halfW = ((ry + 54) / 102) * 74;
+          if (Math.abs(rx) <= halfW) {
+            const facet = rx < 0 ? 0.92 : 0.45;
+            const stepLum = clamp(facet * (1 - (ry + 54) / 160), 0.18, 0.98);
+            return { lum: stepLum, blueBias: rx > 0 ? 0.78 : 0.16 };
+          }
+        }
+      } else if (shapeId === 8) {
+        // 8: 偏心双星引力系统（大主星 + 右下小伴星）
+        const dMain = Math.hypot(rx + 28, ry + 10);
+        const dSub = Math.hypot(rx - 44, ry - 22);
+        if (dMain <= 38) {
+          const lum = clamp(1 - dMain / 46, 0.22, 0.96);
+          return { lum, blueBias: 0.2 };
+        }
+        if (dSub <= 22) {
+          const lum = clamp(1 - dSub / 28, 0.28, 0.98);
+          return { lum, blueBias: 0.85 };
+        }
+      } else if (shapeId === 9) {
+        // 9: 压轴高能八角星核（双旋转实心方体叠加，收束定格）
+        const s1 = Math.max(Math.abs(rx), Math.abs(ry));
+        const r45x = (rx - ry) * 0.707;
+        const r45y = (rx + ry) * 0.707;
+        const s2 = Math.max(Math.abs(r45x), Math.abs(r45y));
+        const m = Math.min(s1, s2);
+        if (m <= 42) {
+          const lum = clamp(1.05 - m / 48, 0.24, 0.98);
+          return { lum, blueBias: s1 < s2 ? 0.24 : 0.76 };
+        }
+      }
+      return null;
+    }
+
+    // 下块 6 种「精密半调光影」抽象航天翼面 / 雷达地形 / 宇宙地平线
+    function evalBottomHalftone(x, y, cx, cy, shapeId) {
+      const bCx = cx;
+      const bCy = cy + 206;
+      const rx = x - bCx;
+      const ry = y - bCy;
+
+      if (Math.abs(rx) > 162 || ry < -105 || ry > 118) return null;
+
+      if (shapeId === 0) {
+        // 0: 极简锐利斜放航天器流线翼面（38° 朝右上，带左亮银右冰蓝金属切面，彻底告别卡通胖火箭！）
+        const ang = -0.66;
+        const ux = rx * Math.cos(ang) - ry * Math.sin(ang);
+        const uy = rx * Math.sin(ang) + ry * Math.cos(ang);
+        const ax = Math.abs(ux);
+        // 锐利三角流线飞行器（Delta Wing Stealth Craft）
+        const inDelta = uy >= -68 && uy <= 38 && ax <= (uy + 68) * 0.62 && uy < 28 + ax * 0.25;
+        // 推进尾迹半调衰减
+        const inWake = uy > 28 && uy <= 78 && ax <= lerp(20, 2, (uy - 28) / 50);
+        if (inDelta) {
+          const facet = ux < 0 ? 0.88 : 0.48;
+          const noseBright = clamp(1 - (uy + 68) / 130, 0.35, 1);
+          return { lum: clamp(facet * (0.65 + 0.35 * noseBright), 0.22, 0.98), blueBias: ux > 0 ? 0.72 : 0.14 };
+        }
+        if (inWake) {
+          const fade = clamp(1 - (uy - 28) / 52, 0.12, 0.9);
+          return { lum: fade * 0.85, blueBias: 0.82 };
+        }
+      } else if (shapeId === 1) {
+        // 1: 宇宙地平线半调球面穹顶（从顶部亮白银边缘平滑衰减进深钛蓝）
+        const domeDist = Math.hypot(rx, ry - 98);
+        if (domeDist <= 112 && ry >= -18) {
+          const rim = clamp((domeDist - 52) / 60, 0.1, 1);
+          return { lum: clamp(rim * 0.96, 0.16, 0.96), blueBias: lerp(0.85, 0.25, rim) };
+        }
+      } else if (shapeId === 2) {
+        // 2: 精密数据地形频谱波面（连续平滑半调山脊波，高级数据视觉！）
+        const env = Math.exp(-Math.pow(rx / 92, 2));
+        const waveY = 34 - env * (58 + 26 * Math.cos(rx * 0.065));
+        if (ry >= waveY && ry <= 64) {
+          const crest = clamp(1 - (ry - waveY) / 52, 0.14, 1);
+          return { lum: crest * 0.95, blueBias: lerp(0.78, 0.22, crest) };
+        }
+      } else if (shapeId === 3) {
+        // 3: 斜向双层金属推进翼面（冷银 + 冰川蓝精密半调）
+        const ang = -0.58;
+        const ux = rx * Math.cos(ang) - ry * Math.sin(ang);
+        const uy = rx * Math.sin(ang) + ry * Math.cos(ang);
+        const ax = Math.abs(ux);
+        const inA1 = uy >= -60 && uy <= 2 && ax <= (uy + 60) * 1.1 && uy < -12 + ax * 0.55;
+        const inA2 = uy >= -10 && uy <= 52 && ax <= (uy + 10) * 1.1 && uy < 38 + ax * 0.55;
+        if (inA1) {
+          const grad = clamp(1 - ax / 75, 0.35, 0.98);
+          return { lum: grad, blueBias: 0.22 };
+        }
+        if (inA2) {
+          const grad = clamp(1 - ax / 80, 0.25, 0.85);
+          return { lum: grad * 0.85, blueBias: 0.78 };
+        }
+      } else if (shapeId === 4) {
+        // 4: 精密雷达扇形光束扫面（从中心向右上平滑衰减的半调扇面）
+        const ady = ry - 82;
+        const aDist = Math.hypot(rx, ady);
+        const aTheta = Math.atan2(ady, rx);
+        if (aDist <= 148 && aDist >= 26 && aTheta > -Math.PI * 0.78 && aTheta < -Math.PI * 0.22) {
+          const sweep = clamp((aTheta + Math.PI * 0.78) / (Math.PI * 0.56), 0.12, 1);
+          const radial = clamp(1 - (aDist - 26) / 135, 0.2, 1);
+          return { lum: clamp(sweep * radial * 1.05, 0.16, 0.95), blueBias: lerp(0.8, 0.28, sweep) };
+        }
+      } else if (shapeId === 5) {
+        // 5: 精密双金属矩形光面交错（瑞士平面 × 钛金属质感）
+        const inL = rx >= -96 && rx <= 16 && ry >= -42 && ry <= 30;
+        const inR = rx >= -16 && rx <= 96 && ry >= -14 && ry <= 58;
+        if (inL && inR) return { lum: 0.96, blueBias: 0.2 };
+        if (inL) {
+          const g = clamp((rx + 96) / 112, 0.22, 0.88);
+          return { lum: g, blueBias: 0.15 };
+        }
+        if (inR) {
+          const g = clamp(1 - (rx + 16) / 112, 0.22, 0.88);
+          return { lum: g, blueBias: 0.8 };
+        }
+      } else if (shapeId === 6) {
+        // 6: 5 柱不对称半调声波能量柱
+        const colIdx = Math.round(rx / 36);
+        if (Math.abs(colIdx) <= 2 && Math.abs(rx - colIdx * 36) <= 10) {
+          const heights = [48, 92, 68, 108, 56];
+          const h = heights[colIdx + 2];
+          const topY = 58 - h;
+          if (ry >= topY && ry <= 58) {
+            const lum = clamp(1 - (ry - topY) / (h + 18), 0.22, 0.98);
+            return { lum, blueBias: colIdx % 2 === 0 ? 0.25 : 0.78 };
+          }
+        }
+      } else if (shapeId === 7) {
+        // 7: 虫洞引力井半调双曲面（上下对称收腰能量面）
+        const ax = Math.abs(rx);
+        const waist = 18 + (ry * ry) / 62;
+        if (Math.abs(ry) <= 66 && ax <= waist && ax >= waist * 0.25) {
+          const lum = clamp(1 - Math.abs(ry) / 76, 0.2, 0.96);
+          return { lum, blueBias: lerp(0.8, 0.2, lum) };
+        }
+      } else if (shapeId === 8) {
+        // 8: 对称星际展开双翼阵（左右斜翼面）
+        const ax = Math.abs(rx);
+        if (ax >= 16 && ax <= 118) {
+          const wingY = -28 + (ax - 16) * 0.48;
+          if (ry >= wingY && ry <= wingY + 34) {
+            const lum = clamp(1 - (ax - 16) / 115, 0.24, 0.96);
+            return { lum, blueBias: rx < 0 ? 0.2 : 0.76 };
+          }
+        }
+      } else if (shapeId === 9) {
+        // 9: 螺旋星系旋臂半调点阵
+        const d = Math.hypot(rx, ry);
+        if (d <= 78) {
+          const theta = Math.atan2(ry, rx);
+          const arm = Math.cos(theta * 2 - d * 0.11);
+          if (arm > 0.15) {
+            const lum = clamp(arm * (1 - d / 88) * 1.15, 0.2, 0.98);
+            return { lum, blueBias: lerp(0.82, 0.18, lum) };
+          }
+        }
+      } else if (shapeId === 10) {
+        // 10: 压轴垂直高能点火推进束（直指中央 fansai 蓄势爆破！）
+        const ax = Math.abs(rx);
+        if (ry >= -82 && ry <= 74 && ax <= lerp(14, 38, (ry + 82) / 156)) {
+          const core = clamp(1 - ax / 36, 0.2, 1);
+          const vert = clamp(1 - (ry + 82) / 180, 0.25, 1);
+          return { lum: clamp(core * vert * 1.1, 0.22, 0.98), blueBias: lerp(0.82, 0.2, core) };
+        }
+      }
+      return null;
+    }
+
+    function initCanvas() {
+      const rect = phoneFrame.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width;
+      H = rect.height;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const cx = W / 2;
+      const cy = H / 2 - 12;
+
+      // 1. 构建精致锐利微圆点版官方 fansai + AI 极简单词（72 x 23，步长 4.1px）
+      wordDotSets = {};
+      const maskH = OFFICIAL_FANSAI_MASK.length;
+      const maskW = OFFICIAL_FANSAI_MASK[0].length;
+      const pStep = 4.1;
+      const startX = cx - ((maskW - 1) * pStep) / 2;
+      const startY = cy - ((maskH - 1) * pStep) / 2;
+
+      const fansaiDots = [];
+      for (let r = 0; r < maskH; r++) {
+        const rowStr = OFFICIAL_FANSAI_MASK[r];
+        for (let c = 0; c < maskW; c++) {
+          if (rowStr[c] !== '1') continue;
+          const x = startX + c * pStep;
+          const y = startY + r * pStep;
+          fansaiDots.push({
+            dx: x - cx,
+            dy: y - cy,
+            r,
+            c,
+            u: c / maskW,
+            v: r / maskH,
+            isAccent: c >= 52,
+          });
+        }
+      }
+      wordDotSets['fansai'] = fansaiDots;
+      ['DATA', 'SYNC', 'CORE', 'NEXT', 'FLOW', 'GO'].forEach((w) => {
+        wordDotSets[w] = rasterizeWordToDots(w, cx, cy, pStep);
+      });
+
+      // 2. 构建全屏精致微圆点统一网格（间距 8.0px，极简精密半调感！）
+      unifiedGrid = [];
+      const gStep = 8.0;
+      const cols = Math.ceil(W / gStep);
+      const rows = Math.ceil(H / gStep);
+      const offX = (W - (cols - 1) * gStep) / 2;
+      const offY = (H - (rows - 1) * gStep) / 2;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = offX + c * gStep;
+          const y = offY + r * gStep;
+
+          const topShapes = [];
+          const botShapes = [];
+          for (let s = 0; s < 10; s++) {
+            topShapes.push(evalTopHalftone(x, y, cx, cy, s));
+          }
+          for (let s = 0; s < 11; s++) {
+            botShapes.push(evalBottomHalftone(x, y, cx, cy, s));
+          }
+
+          unifiedGrid.push({
+            x,
+            y,
+            dx: x - cx,
+            dy: y - cy,
+            dist: Math.hypot(x - cx, y - cy),
+            topShapes,
+            botShapes,
+          });
+        }
+      }
+
+      // 3. 构建落尾蓝点阵
+      matrixDots = [];
+      const dotSpacing = 22;
+      const mCols = Math.ceil(W / dotSpacing) + 2;
+      const mRows = Math.ceil(H / dotSpacing) + 2;
+      const offsetX = (W - (mCols - 1) * dotSpacing) / 2;
+      const offsetY = (H - (mRows - 1) * dotSpacing) / 2;
+      const maxDist = Math.hypot(W / 2, H / 2) + 24;
+
+      for (let r = 0; r < mRows; r++) {
+        for (let c = 0; c < mCols; c++) {
+          const x = offsetX + c * dotSpacing;
+          const y = offsetY + r * dotSpacing;
+          const dist = Math.hypot(x - cx, y - cy);
+          matrixDots.push({ x, y, distRatio: dist / maxDist });
+        }
+      }
+    }
+
+    initCanvas();
+    window.addEventListener('resize', initCanvas);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => initCanvas());
+    }
+
+    // 100% 不重复序列：上块 10 种截然不同图形、下块 11 种截然不同图形、中块 7 种不重复单词 + 7 种不重复入场闪烁动效！
+    const TOP_SEQ = [0, 3, 1, 6, 4, 8, 2, 7, 5, 9];
+    const BOT_SEQ = [0, 2, 5, 6, 1, 8, 3, 7, 4, 9, 10];
+
+    const WORD_TIMELINE = [
+      { start: 0,    end: 420,  word: 'DATA',   fx: 'crashZoom',   blueBias: 0.25, topMood: 'radial-gradient(ellipse at 32% 35%, rgba(196, 214, 232, 0.56), rgba(70, 108, 148, 0.22) 58%, transparent 80%)', midMood: 'radial-gradient(ellipse, rgba(140, 172, 206, 0.26), transparent 72%)', botMood: 'radial-gradient(ellipse at 68% 65%, rgba(44, 104, 186, 0.48), transparent 76%)' },
+      { start: 420,  end: 840,  word: 'SYNC',   fx: 'scanReveal',  blueBias: 0.65, topMood: 'radial-gradient(ellipse at 62% 30%, rgba(56, 166, 255, 0.58), rgba(24, 92, 210, 0.24) 58%, transparent 80%)', midMood: 'radial-gradient(ellipse, rgba(64, 152, 245, 0.3), transparent 72%)', botMood: 'radial-gradient(ellipse at 34% 70%, rgba(128, 198, 248, 0.44), transparent 76%)' },
+      { start: 840,  end: 1260, word: 'CORE',   fx: 'sliceSlide',  blueBias: 0.42, topMood: 'radial-gradient(ellipse at 44% 32%, rgba(164, 216, 250, 0.58), rgba(46, 134, 218, 0.22) 58%, transparent 80%)', midMood: 'radial-gradient(ellipse, rgba(130, 196, 245, 0.28), transparent 72%)', botMood: 'radial-gradient(ellipse at 58% 68%, rgba(36, 128, 224, 0.46), transparent 76%)' },
+      { start: 1260, end: 1680, word: 'NEXT',   fx: 'radialBurst', blueBias: 0.18, topMood: 'radial-gradient(ellipse at 28% 36%, rgba(142, 232, 236, 0.46), rgba(92, 156, 194, 0.2) 58%, transparent 80%)', midMood: 'radial-gradient(ellipse, rgba(176, 210, 234, 0.28), transparent 72%)', botMood: 'radial-gradient(ellipse at 72% 64%, rgba(164, 188, 212, 0.42), transparent 76%)' },
+      { start: 1680, end: 2100, word: 'FLOW',   fx: 'colDrop',     blueBias: 0.72, topMood: 'radial-gradient(ellipse at 68% 34%, rgba(30, 112, 242, 0.6), rgba(16, 68, 178, 0.24) 58%, transparent 80%)', midMood: 'radial-gradient(ellipse, rgba(84, 174, 250, 0.3), transparent 72%)', botMood: 'radial-gradient(ellipse at 30% 68%, rgba(192, 222, 246, 0.46), transparent 76%)' },
+      { start: 2100, end: 2520, word: 'GO',     fx: 'invertFlash', blueBias: 0.55, topMood: 'radial-gradient(ellipse at 50% 30%, rgba(102, 206, 255, 0.62), rgba(40, 140, 236, 0.24) 58%, transparent 80%)', midMood: 'radial-gradient(ellipse, rgba(146, 218, 255, 0.34), transparent 72%)', botMood: 'radial-gradient(ellipse at 50% 72%, rgba(62, 168, 246, 0.52), transparent 76%)' },
+      { start: 2520, end: 3400, word: 'fansai', fx: 'heroLock',    blueBias: 0.45, topMood: 'radial-gradient(ellipse at 42% 32%, rgba(136, 212, 252, 0.62), rgba(52, 152, 228, 0.25) 58%, transparent 80%)', midMood: 'radial-gradient(ellipse, rgba(126, 204, 248, 0.34), transparent 72%)', botMood: 'radial-gradient(ellipse at 60% 70%, rgba(82, 186, 242, 0.54), transparent 76%)' },
+    ];
+
+    function getActiveWordClip(tMs) {
+      for (let i = 0; i < WORD_TIMELINE.length; i++) {
+        const clip = WORD_TIMELINE[i];
+        if (tMs >= clip.start && tMs < clip.end) return clip;
+      }
+      return WORD_TIMELINE[WORD_TIMELINE.length - 1];
+    }
+
+    function renderFrame(tMs) {
+      const cx = W / 2;
+      const cy = H / 2 - 12;
+      const sec = tMs / 1000;
+
+      // ---- 1. 清空透明前景画布，并驱动顶部 + 底部随快切动态变色的柔和氛围灯（零竖线！） ----
+      ctx.clearRect(0, 0, W, H);
+
+      const ambFadeOut = 1 - easeOutCubic(norm(tMs, 3260, 3620));
+      opticalAmbient.style.opacity = ambFadeOut.toFixed(3);
+      if (ambFadeOut > 0.01) {
+        const moodClip = getActiveWordClip(tMs);
+        const moodKey = `${moodClip.start}-${moodClip.word}`;
+        if (moodKey !== lastMoodKey) {
+          lastMoodKey = moodKey;
+          moodTop.style.background = moodClip.topMood;
+          moodMid.style.background = moodClip.midMood;
+          moodBottom.style.background = moodClip.botMood;
+        }
+        const driftX = Math.sin(sec * 1.4) * 22;
+        const breathe = 0.94 + 0.1 * Math.sin(sec * 2.2);
+        moodTop.style.transform = `translate3d(${driftX.toFixed(1)}px, 0, 0) scale(${breathe.toFixed(3)})`;
+        moodBottom.style.transform = `translate3d(${(-driftX).toFixed(1)}px, 0, 0) scale(${(1.94 - breathe).toFixed(3)})`;
+      }
+
+      timePill.textContent = `${sec.toFixed(2)}s / 6.00s`;
+      if (tMs < 3300) {
+        const clip = getActiveWordClip(tMs);
+        phaseTag.textContent = `精密半调 · ${clip.word}`;
+      } else if (tMs < 3720) {
+        phaseTag.textContent = '极速蓝波蔓延';
+      } else {
+        phaseTag.textContent = '登录界面就绪';
+      }
+
+      // ---- 2. 阶段 1 & 2（0 ~ 3360ms）：精致微圆点半调 + 蓝银黑白灰冷调金属渐变 ----
+      if (tMs < 3380) {
+        const collapseP = easeInOutCubic(norm(tMs, 3140, 3350));
+        const globalFade = 1 - easeOutCubic(norm(tMs, 3240, 3370));
+        const gridFade = 1 - easeOutCubic(norm(tMs, 3120, 3320));
+
+        const topStepIdx = Math.floor(tMs / 330);
+        const botStepIdx = Math.floor((tMs + 150) / 300);
+
+        const topShapeId = TOP_SEQ[Math.min(topStepIdx, TOP_SEQ.length - 1)];
+        const botShapeId = BOT_SEQ[Math.min(botStepIdx, BOT_SEQ.length - 1)];
+
+        const topPop = easeOutCubic(clamp((tMs % 330) / 90));
+        const botPop = easeOutCubic(clamp(((tMs + 150) % 300) / 90));
+
+        const activeClip = getActiveWordClip(tMs);
+        const activeDots = wordDotSets[activeClip.word] || wordDotSets['fansai'];
+        const clipElapsed = tMs - activeClip.start;
+        const logoPop = easeOutCubic(clamp(clipElapsed / 110));
+
+        // 全场唯一一次 85ms 高能反相闪切（仅在 GO 拍，绝不重复！）
+        const isInvertFlash = activeClip.fx === 'invertFlash' && clipElapsed < 85;
+
+        if (isInvertFlash) {
+          ctx.fillStyle = '#E8F2FA'; // 镜面冷银白闪切底
+          ctx.fillRect(0, 0, W, H);
+          statusBar.classList.add('light-mode');
+        } else if (tMs < 3260) {
+          statusBar.classList.remove('light-mode');
+        }
+
+        // 广告大片技法 2：每次快切从中心高速震出的物理点阵冲击波（Shockwave Ripple）
+        const shockProgress = clamp(clipElapsed / 380);
+        const shockRadius = easeOutCubic(shockProgress) * 460;
+        const shockStrength = (1 - shockProgress) * (activeClip.start === 2520 || activeClip.word === 'GO' ? 1.15 : 0.85);
+
+        // 最终定格蓄力推镜（2520ms ~ 3140ms 缓缓向镜头逼近，张力拉满！）
+        const heroZoom = activeClip.start === 2520 ? lerp(1.0, 1.07, norm(tMs, 2640, 3140)) : 1.0;
+
+        // 2a. 全屏精致微圆点网格 + 半调光影抽象几何体（叠加冲击波震动位移 + 反相闪切 + 引力拉扯！）
+        if (gridFade > 0.01) {
+          for (let i = 0; i < unifiedGrid.length; i++) {
+            const pt = unifiedGrid[i];
+            const topSt = pt.topShapes[topShapeId];
+            const botSt = topSt ? null : pt.botShapes[botShapeId];
+
+            // 冲击波经过该微圆点时的能量强度
+            const waveBand = clamp(1 - Math.abs(pt.dist - shockRadius) / 48) * shockStrength;
+
+            // 引力拉扯坍缩（3140ms ~ 3320ms 全屏微圆点被瞬间吸向中心！）
+            const pull = collapseP * 0.72;
+            const warpExpand = waveBand * 4.5; // 冲击波物理推开微粒
+            const invDist = pt.dist > 1 ? 1 / pt.dist : 0;
+            const px = cx + pt.dx * (1 - pull) + pt.dx * invDist * warpExpand;
+            const py = cy + pt.dy * (1 - pull) + pt.dy * invDist * warpExpand;
+
+            if (topSt) {
+              const r = lerp(0.95, 2.65, topSt.lum) * lerp(1.22, 1.0, topPop) + waveBand * 0.65;
+              ctx.fillStyle = isInvertFlash ? '#070D16' : sampleSilverBlueTone(clamp(topSt.lum + waveBand * 0.3, 0, 1), topSt.blueBias);
+              ctx.globalAlpha = (isInvertFlash ? 0.92 : lerp(0.54, 1.0, topSt.lum)) * gridFade;
+              fillDot(px, py, r);
+            } else if (botSt) {
+              const r = lerp(0.95, 2.65, botSt.lum) * lerp(1.22, 1.0, botPop) + waveBand * 0.65;
+              ctx.fillStyle = isInvertFlash ? '#070D16' : sampleSilverBlueTone(clamp(botSt.lum + waveBand * 0.3, 0, 1), botSt.blueBias);
+              ctx.globalAlpha = (isInvertFlash ? 0.92 : lerp(0.54, 1.0, botSt.lum)) * gridFade;
+              fillDot(px, py, r);
+            } else {
+              // 背景微圆点调大至 1.55px，与前景半调点阵自然 Match 衔接！
+              if (isInvertFlash) {
+                ctx.fillStyle = '#9BB2C8';
+                ctx.globalAlpha = 0.48 * gridFade;
+                fillDot(px, py, 1.6);
+              } else {
+                const bgLum = clamp(0.14 + waveBand * 0.78, 0.14, 0.96);
+                ctx.fillStyle = waveBand > 0.08 ? sampleSilverBlueTone(bgLum, 0.52) : '#556C82';
+                ctx.globalAlpha = clamp(0.32 + waveBand * 0.6, 0.32, 0.94) * gridFade;
+                fillDot(px, py, 1.55 + waveBand * 0.95);
+              }
+            }
+          }
+        }
+
+        // 2b. 中块：7 拍各自独一无二的入场/闪烁动效（零重复！）
+        const shrink = lerp(1, 0.02, collapseP);
+        const fx = activeClip.fx;
+        const baseScale = fx === 'crashZoom'
+          ? lerp(1.28, 1.0, logoPop)
+          : (fx === 'heroLock' ? lerp(0.92, 1.0, logoPop) * heroZoom : 1.0);
+        const logoScale = (collapseP > 0 ? 1 : baseScale) * shrink;
+        const sheenPos = ((sec * 1.35) % 1.45) - 0.22;
+
+        for (let i = 0; i < activeDots.length; i++) {
+          const p = activeDots[i];
+          let ox = 0;
+          let oy = 0;
+          let localVis = 1;
+          let extraLum = 0;
+
+          if (fx === 'crashZoom') {
+            // 1. DATA: 重拍推镜砸帧 + 过曝回落
+            extraLum = (1 - logoPop) * 0.35;
+          } else if (fx === 'scanReveal') {
+            // 2. SYNC: 左到右激光扫描逐列点亮
+            const scanFront = easeOutCubic(clamp(clipElapsed / 220));
+            localVis = clamp((scanFront * 1.18 - p.u) / 0.16);
+            if (localVis <= 0.01) continue;
+            extraLum = clamp(1 - Math.abs(p.u - scanFront) / 0.12) * 0.45;
+          } else if (fx === 'sliceSlide') {
+            // 3. CORE: 水平三层错位切片极速对合
+            const band = Math.floor(p.r / 8);
+            ox = (band % 2 === 0 ? 1 : -1) * lerp(26, 0, easeOutCubic(clamp(clipElapsed / 170)));
+          } else if (fx === 'radialBurst') {
+            // 4. NEXT: 中心径向由内向外爆裂展开
+            const dNorm = Math.hypot((p.u - 0.5) * 2, (p.v - 0.5) * 2);
+            const burstP = easeOutCubic(clamp(clipElapsed / 210));
+            localVis = clamp((burstP * 1.4 - dNorm) / 0.28);
+            if (localVis <= 0.01) continue;
+          } else if (fx === 'colDrop') {
+            // 5. FLOW: 纵向字母列阶梯错落高速落位
+            const colGrp = Math.floor(p.c / 10);
+            oy = (colGrp % 2 === 0 ? -1 : 1) * lerp(24, 0, easeOutCubic(clamp((clipElapsed - colGrp * 12) / 160)));
+          } else if (fx === 'invertFlash') {
+            // 6. GO: 全场唯一 85ms 冷银白/纯黑高能反相闪切 + 冲击定格
+            extraLum = (1 - logoPop) * 0.4;
+          } else {
+            // 7. fansai 压轴唯一登场：金属流光完整扫过 + 蓄力推镜
+            extraLum = (1 - logoPop) * 0.25;
+          }
+
+          const px = cx + (p.dx + ox) * logoScale;
+          const py = cy + (p.dy + oy) * logoScale;
+
+          const diag = p.u * 0.65 + p.v * 0.35;
+          const sheen = clamp(1 - Math.abs(diag - sheenPos) / 0.22);
+          const baseLum = lerp(0.95, 0.56, p.v) * lerp(0.98, 0.78, p.u);
+          const lum = clamp(baseLum + sheen * 0.32 + extraLum, 0.38, 1);
+
+          // 强调 fansai 官方 Logo 完整度：全部 6 个字母统一一体填充
+          const bias = activeClip.blueBias;
+          const radius = lerp(1.32, 1.68, lum) * lerp(0.6, 1.0, localVis) * (1 - collapseP * 0.4);
+
+          ctx.fillStyle = isInvertFlash ? '#060B12' : sampleSilverBlueTone(lum, bias);
+          ctx.globalAlpha = (isInvertFlash ? 0.98 : clamp(0.9 + sheen * 0.1, 0, 1)) * localVis * globalFade;
+          fillDot(px, py, radius);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // ---- 3. 阶段 3（3260ms ~ 3620ms）：0.32s 极速蓝波蔓延，不留空蓝点阵停留！ ----
+      if (tMs >= 3260) {
+        const spreadFront = easeOutCubic(norm(tMs, 3260, 3580));
+        const fullBlueP = easeOutCubic(norm(tMs, 3440, 3620));
+        const maxR = Math.hypot(W, H) * 0.85;
+        const r = Math.max(1, spreadFront * maxR);
+
+        const skyWave = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r * 1.05);
+        skyWave.addColorStop(0, '#9AD9F5');
+        skyWave.addColorStop(0.6, '#78CBEF');
+        skyWave.addColorStop(0.86, 'rgba(92, 198, 240, 0.55)');
+        skyWave.addColorStop(1, 'rgba(3, 5, 8, 0)');
+        ctx.fillStyle = skyWave;
+        ctx.fillRect(0, 0, W, H);
+
+        if (fullBlueP > 0.01) {
+          ctx.globalAlpha = fullBlueP;
+          const finalSky = ctx.createLinearGradient(0, 0, 0, H);
+          finalSky.addColorStop(0, '#7ECEF1');
+          finalSky.addColorStop(0.52, '#9FDBF5');
+          finalSky.addColorStop(1, '#6CC6EC');
+          ctx.fillStyle = finalSky;
+          ctx.fillRect(0, 0, W, H);
+          ctx.globalAlpha = 1;
+        }
+
+        const settleP = easeOutCubic(norm(tMs, 3480, 3720));
+        for (let i = 0; i < matrixDots.length; i++) {
+          const d = matrixDots[i];
+          const localP = clamp((spreadFront * 1.15 - d.distRatio) / 0.24);
+          if (localP <= 0) continue;
+
+          const pop = Math.sin(localP * Math.PI);
+          const baseRadius = 4.7;
+          const radius = baseRadius * (0.35 + 0.65 * easeOutCubic(localP)) + pop * 1.4;
+
+          const centerSoft = Math.exp(-Math.pow((d.y - H * 0.46) / (H * 0.26), 2));
+          const finalAlpha = lerp(0.54, 0.16, centerSoft * settleP);
+          const alpha = clamp(localP * finalAlpha + pop * 0.2, 0, 0.76);
+
+          const dotGrad = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, radius * 1.45);
+          dotGrad.addColorStop(0, `rgba(30, 132, 200, ${alpha})`);
+          dotGrad.addColorStop(0.55, `rgba(52, 154, 214, ${alpha * 0.58})`);
+          dotGrad.addColorStop(1, 'rgba(52, 154, 214, 0)');
+          ctx.fillStyle = dotGrad;
+          fillDot(d.x, d.y, radius * 1.45);
+        }
+
+        // 中心爆发亮核 + 极速银白高光爆闪（3260ms ~ 3440ms）
+        if (tMs <= 3450) {
+          const appear = easeOutCubic(norm(tMs, 3260, 3320));
+          const fade = 1 - easeOutCubic(norm(tMs, 3330, 3440));
+          const coreR = lerp(16, 8, appear) + (1 - fade) * 26;
+          ctx.fillStyle = `rgba(235, 248, 255, ${appear * fade * 0.96})`;
+          fillDot(cx, cy, coreR);
+
+          const flashAlpha = Math.sin(norm(tMs, 3260, 3420) * Math.PI) * 0.36;
+          if (flashAlpha > 0.01) {
+            ctx.fillStyle = `rgba(230, 246, 255, ${flashAlpha.toFixed(3)})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+        }
+
+        if (spreadFront > 0.45) {
+          statusBar.classList.add('light-mode');
+        } else {
+          statusBar.classList.remove('light-mode');
+        }
+      } else {
+        statusBar.classList.remove('light-mode');
+      }
+
+      // ---- 4. 阶段 4（3380 ~ 3680ms）：极速无缝切入真实登录页（仅 0.30s，与前面快切节奏完全一致，绝不停留在空蓝屏！） ----
+      const loginP = easeOutCubic(norm(tMs, 3380, 3680));
+      loginLayer.style.opacity = loginP.toFixed(3);
+      if (loginP > 0.95) {
+        loginLayer.classList.add('interactive');
+      } else {
+        loginLayer.classList.remove('interactive');
+      }
+    }
+
+    let isPlaying = true;
+    let currentTime = 0;
+    let lastTimestamp = null;
+
+    function tick(ts) {
+      if (lastTimestamp === null) lastTimestamp = ts;
+      const dt = ts - lastTimestamp;
+      lastTimestamp = ts;
+
+      if (isPlaying) {
+        currentTime += dt;
+        if (currentTime >= DURATION) {
+          currentTime = DURATION;
+          isPlaying = false;
+          btnToggle.textContent = '▶ 播放';
+        }
+        scrubber.value = Math.round(currentTime);
+      }
+
+      renderFrame(currentTime);
+      // 暴露逐帧精确渲染接口，供 6s 高清无损录屏脚本调用
+    window.__renderAt = (tMs) => {
+      isPlaying = false;
+      currentTime = tMs;
+      renderFrame(tMs);
+    };
+
+    requestAnimationFrame(tick);
+    }
+
+    btnReplay.addEventListener('click', () => {
+      currentTime = 0;
+      isPlaying = true;
+      lastTimestamp = null;
+      btnToggle.textContent = '⏸ 暂停';
+    });
+
+    btnToggle.addEventListener('click', () => {
+      if (currentTime >= DURATION) {
+        currentTime = 0;
+        isPlaying = true;
+        btnToggle.textContent = '⏸ 暂停';
+      } else {
+        isPlaying = !isPlaying;
+        btnToggle.textContent = isPlaying ? '⏸ 暂停' : '▶ 播放';
+      }
+      lastTimestamp = null;
+    });
+
+    scrubber.addEventListener('input', (e) => {
+      currentTime = Number(e.target.value);
+      isPlaying = false;
+      btnToggle.textContent = '▶ 播放';
+      renderFrame(currentTime);
+    });
+
+    // 暴露逐帧精确渲染接口，供 6s 高清无损录屏脚本调用
+    window.__renderAt = (tMs) => {
+      isPlaying = false;
+      currentTime = tMs;
+      renderFrame(tMs);
+    };
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

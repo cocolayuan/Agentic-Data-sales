@@ -2,9 +2,22 @@
 
 FansAI 数据中台的移动端交互演示。打开后默认进入增长页，使用底部导航切换增长、客户、决策和工作台。手机可直接操作，桌面浏览器以手机宽度展示。
 
-**[打开在线 Demo](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/)** · **[下载完整单文件 HTML（ZIP）](https://github.com/cocolayuan/Data-platform-Mobile-FansAI-New-Branding/releases/download/v1.0.0/FansAI-Mobile-Final.zip)**
+**[打开在线 Demo](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/)** · **[开屏 Loading 在线 Demo](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/splash-loading/)** · **[下载完整单文件 HTML（ZIP）](https://github.com/cocolayuan/Data-platform-Mobile-FansAI-New-Branding/releases/download/v1.0.0/FansAI-Mobile-Final.zip)**
 
 [![FansAI 移动端品牌设计长图，展示增长页、客户与项目视图、工作台及品牌应用场景](assets/fansai-mobile-branding-overview.jpg)](assets/fansai-mobile-branding-overview.jpg?raw=1)
+
+## 开屏加载动效（Splash Loading）
+
+解决移动端冷启动白屏的 6 秒开屏加载动效：蓝 × 银 × 黑 × 白 × 灰精密 Halftone 半调圆点阵、全程零重复抽象宇宙/航天几何体快切、Satoshi Black 极简单词变形（`DATA → SYNC → CORE → NEXT → FLOW → GO → fansai`）、物理点阵冲击波与顶部/底部动态变色氛围灯，最终以极速蓝波蔓延无缝承接登录页。
+
+- **在线交互 Demo**：[打开开屏动效预览（支持重播、暂停与时间轴拖动）](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/splash-loading/)
+- **6s 高清录屏（MP4 · 780×1688 · 60fps）**：[在线播放 MP4](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/splash-loading/fansai-loading-6s.mp4) · [仓库原文件 (`splash-loading/fansai-loading-6s.mp4`)](splash-loading/fansai-loading-6s.mp4)
+
+<p>
+  <a href="https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/splash-loading/fansai-loading-6s.mp4">
+    <img src="splash-loading/preview-cover.jpg" width="320" alt="FansAI 开屏 Loading 动效预览（点击播放 6s 高清 MP4）" />
+  </a>
+</p>
 
 ## 四个 Tab
 
