@@ -2,7 +2,7 @@
 
 FansAI 数据中台的移动端交互演示。打开后默认进入增长页，使用底部导航切换增长、客户、决策和工作台。手机可直接操作，桌面浏览器以手机宽度展示。
 
-**[打开在线 Demo](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/)** · **[开屏 Loading 在线 Demo](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/splash-loading/)** · **[下载完整单文件 HTML（ZIP）](https://github.com/cocolayuan/Data-platform-Mobile-FansAI-New-Branding/releases/download/v1.0.0/FansAI-Mobile-Final.zip)**
+**[打开在线 Demo](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/)** · **[开屏 Loading 在线 Demo](https://cocolayuan.github.io/Data-platform-Mobile-FansAI-New-Branding/splash-loading/)** · **[下载完整单文件 HTML（ZIP）](https://github.com/cocolayuan/Data-platform-Mobile-FansAI-New-Branding/releases/latest/download/FansAI-Mobile-Final.zip)**
 
 [![FansAI 移动端品牌设计长图，展示增长页、客户与项目视图、工作台及品牌应用场景](assets/fansai-mobile-branding-overview.jpg)](assets/fansai-mobile-branding-overview.jpg?raw=1)
 
@@ -30,6 +30,6 @@ FansAI 数据中台的移动端交互演示。打开后默认进入增长页，�
 
 ## 离线打开
 
-下载上方 ZIP，解压后用 Chrome 打开 `FansAI-最新版.html`。数据、字体、图像和微动画随文件提供，无需安装依赖或配置 API Key。
+下载上方 ZIP，解压后用 Chrome 打开 `FansAI-最新版.html`。数据、Satoshi 字体、图像和微动画随文件提供。中文优先使用系统苹方，未安装苹方的设备使用本机中文字体。
 
 演示使用随版本保存的数据快照。筛选、搜索与审批交互在浏览器中运行，审批操作只作用于本次演示会话。
