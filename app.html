@@ -12709,6 +12709,10 @@ body .fansai-mobile-scope.fans-app-bg:not(.secondary-page) * {
   letter-spacing:0!important;
 }
 .fansai-mobile-scope nav.tb.fg-nav button.on .fg-label {font-weight:900!important}
+/* Deepen only the selected glass icon, including its static fallback. */
+.fansai-mobile-scope nav.tb.fg-nav button.on .fg-icon {
+  filter:saturate(1.85) hue-rotate(6deg) brightness(.83) contrast(1.51);
+}
 .fansai-mobile-scope nav.tb.fg-nav #apBadge.bd {font-size:8px!important;font-weight:500!important}
 
 /* Preserve the old touch target, with a 48px window on the approved silver artwork. */
