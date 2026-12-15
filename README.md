@@ -23,13 +23,9 @@ FansAI 数据中台与销售增长系统的交互演示合集，包含 **Web 端
 
 FansAI 桌面端新品牌视觉（Sky 2 · 极简纯白画布 + 天蓝 × 纯黑强调 + 液态银 3D 图标 + 动态点阵数据舞台）。
 
-| 页面 / 模块 | 可以看什么 | 可以试什么 |
+| 页面 | 可以看什么 | 可以试什么 |
 | --- | --- | --- |
-| **[知识库 · Knowledge Base（完整入口）](https://cocolayuan.github.io/Agentic-Data-sales/web/knowledge-base/)** | 覆盖案例库、公共库、我的文件与加密分享管理四大模块，支持列表与满铺框体双视图及完整弹窗流程。 | 切换顶部 4 个 Tab 体验数据点阵配色联动、拖动天蓝比例条，或直接拖入本地文件触发上传流程。 |
-| **[案例库 · Case Showcase](https://cocolayuan.github.io/Agentic-Data-sales/web/knowledge-base/?scope=case)** | 精选舞台 5 秒进度自动轮播、综合热度/版本矩阵/对外同步率动态点阵指标，以及按行业/市场筛选的品牌成片案例。 | 悬停或点击右侧数据指标实时联动点阵数字；点击案例打开视频播放器切换多版本，或进入待确认入库审核。 |
-| **[公共库 · Public Vault](https://cocolayuan.github.io/Agentic-Data-sales/web/knowledge-base/?scope=public)** | 团队共享目录、品牌成片与规范文档资产，支持标签与格式筛选、列表/框体视图切换与批量操作岛。 | 勾选多项呼出底部黑色灵动操作岛；点击视频推荐入库，或点击 `···` 体验文件编辑、移动、下载与对外加密分享。 |
-| **[我的文件 · My Files](https://cocolayuan.github.io/Agentic-Data-sales/web/knowledge-base/?scope=mine)** | 个人私有文件沉淀与公开同步状态追踪，区分私有目录与已共享到公共库的只读镜像目录。 | 一键将个人文件或整目录公开至公共库，支持新建目录、重命名、移动、预览与批量标签管理。 |
-| **[分享管理 · Encrypted Shares](https://cocolayuan.github.io/Agentic-Data-sales/web/knowledge-base/?scope=shares)** | 24 位随机密码保护的对外分享外链、访客回传配额进度条、访问/回传次数统计与有效期状态。 | 点击主按钮一键复制链接，点击访客预览体验真实外部访问/回传端，或在 `···` 中重置链接码、重置密码与启停外链。 |
+| **[知识库 · Knowledge Base](https://cocolayuan.github.io/Agentic-Data-sales/web/knowledge-base/)** | 汇总入口，内置顶部四模块切换：**案例库**（精选舞台自动轮播与成片筛选）、**公共库**（团队共享目录与文件资产）、**我的文件**（个人空间与一键公开同步）与**分享管理**（24 位随机密码外链与访客回传）。 | 点击进入后在顶部自由切换 4 个 Tab 体验点阵数据与 3D 图标联动；支持列表/框体双视图、多选呼出底部操作岛、拖拽上传、多版本成片播放及访客加密外链预览。 |
 
 ## Mobile（移动端分析与工作台）
 
