@@ -71,6 +71,108 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .tabular { font-variant-numeric: tabular-nums; }
 svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; flex: none; }
 
+/* Global Minimalist Overlay-Style Scrollbars (Zero clunky gray track!) */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(130, 152, 168, 0.24) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(130, 152, 168, 0.22);
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(102, 130, 150, 0.42);
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sky);
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Soft Scroll Fade & Floating Down-Cue Affordance */
+.s2-scroll-box {
+  position: relative;
+}
+.s2-scroll-fade-top,
+.s2-scroll-fade-bot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+.s2-scroll-fade-top {
+  top: 0;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 100%);
+}
+.s2-scroll-fade-bot {
+  bottom: 0;
+  height: 44px;
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.98) 12%, rgba(255, 255, 255, 0.72) 55%, rgba(255, 255, 255, 0) 100%);
+}
+.s2-scroll-box.has-more-top .s2-scroll-fade-top { opacity: 1; }
+.s2-scroll-box.has-more-bot .s2-scroll-fade-bot { opacity: 1; }
+.s2-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translate(-50%, 6px);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 248, 252, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #5C7282;
+  font-size: 11px;
+  font-weight: 650;
+  box-shadow: 0 6px 16px -6px rgba(8, 25, 40, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.28s var(--spring), background 0.16s, color 0.16s;
+}
+.s2-scroll-cue svg {
+  width: 12px;
+  height: 12px;
+  animation: cueFloat 1.8s ease-in-out infinite;
+}
+.s2-scroll-box.has-more-bot .s2-scroll-cue {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.s2-scroll-cue:hover {
+  background: var(--black);
+  color: #FFFFFF;
+}
+@keyframes cueFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
 /* Pure White Borderless Header */
 .s2-header {
   position: sticky;
@@ -1799,11 +1901,12 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
 /* Dual Pane Share Picker (Borderless!) */
 .picker-split { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 12px; margin-top: 10px; }
 .picker-pane {
+  position: relative;
   background: #FFFFFF;
   border-radius: 18px;
   display: flex;
   flex-direction: column;
-  height: 296px;
+  height: 304px;
   overflow: hidden;
 }
 .picker-pane-head {
@@ -1815,8 +1918,25 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
   font-size: 12px;
   font-weight: 700;
   color: var(--ink-2);
+  flex: none;
+  z-index: 6;
 }
-.picker-pane-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.picker-pane-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.picker-pane-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scrollbar-gutter: stable;
+}
 .picker-row {
   display: flex;
   align-items: center;
@@ -2030,6 +2150,7 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
   .s2-dark-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
+
 
 
 
@@ -2560,6 +2681,35 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
   }
 
   function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+  function attachScrollCue(wrapEl, listEl, label = '向下滚动') {
+    if (!wrapEl || !listEl) return;
+    wrapEl.classList.add('s2-scroll-box');
+    if (!wrapEl.querySelector('.s2-scroll-fade-bot')) {
+      wrapEl.insertAdjacentHTML('beforeend', `
+        <div class="s2-scroll-fade-top" aria-hidden="true"></div>
+        <div class="s2-scroll-fade-bot" aria-hidden="true"></div>
+        <button type="button" class="s2-scroll-cue" aria-label="向下滚动查看更多">
+          <span>${label}</span>
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M36 18L24 30L12 18" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      `);
+      const cueBtn = wrapEl.querySelector('.s2-scroll-cue');
+      if (cueBtn) cueBtn.onclick = e => {
+        e.stopPropagation();
+        listEl.scrollBy({ top: Math.max(120, Math.round(listEl.clientHeight * 0.65)), behavior: 'smooth' });
+      };
+    }
+    const sync = () => {
+      const topMore = listEl.scrollTop > 8;
+      const botMore = listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight > 10;
+      wrapEl.classList.toggle('has-more-top', topMore);
+      wrapEl.classList.toggle('has-more-bot', botMore);
+    };
+    listEl.onscroll = sync;
+    requestAnimationFrame(sync);
+    return sync;
+  }
+
   function openModal({ title, desc = '', bodyHtml, footHtml = '', size = '', isDrawer = false, onMount = null }) {
     const root = document.getElementById('modalRoot');
     root.innerHTML = `
@@ -3174,6 +3324,8 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
         drawPicker();
       });
       rEl.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => { selMap.delete(b.dataset.pr); drawPicker(); });
+      attachScrollCue(document.getElementById('pkLeftWrap'), lEl, '更多内容');
+      attachScrollCue(document.getElementById('pkRightWrap'), rEl, '更多已选');
     };
 
     openModal({
@@ -3192,7 +3344,7 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
         </div>
         <div class="surface-block">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><span class="form-label">选择分享内容 · 公共库</span><input class="form-input" id="sfPkS" style="width:220px;padding:7px 12px;font-size:12.5px;" placeholder="搜索文件 / 文件夹"></div>
-          <div class="picker-split"><div class="picker-pane"><div class="picker-pane-head" id="pkCrumb"><span>公共库</span></div><div class="picker-pane-list" id="pkLeft"></div></div><div class="picker-pane"><div class="picker-pane-head"><span id="pkCnt">已选 0 项</span><button type="button" class="btn-surface btn-xs" style="height:24px;" id="sfClr">清空</button></div><div class="picker-pane-list" id="pkRight"></div></div></div>
+          <div class="picker-split"><div class="picker-pane"><div class="picker-pane-head" id="pkCrumb"><span>公共库</span></div><div class="picker-pane-body" id="pkLeftWrap"><div class="picker-pane-list" id="pkLeft"></div></div></div><div class="picker-pane"><div class="picker-pane-head"><span id="pkCnt">已选 0 项</span><button type="button" class="btn-surface btn-xs" style="height:24px;" id="sfClr">清空</button></div><div class="picker-pane-body" id="pkRightWrap"><div class="picker-pane-list" id="pkRight"></div></div></div></div>
         </div>
       </div>`,
       footHtml: `<span class="form-hint">勾选目录将自动包含子级新增内容</span><div style="display:flex;gap:8px;"><button class="btn-surface btn-sm" onclick="document.getElementById('modalCloseBtn').click()">取消</button><button class="btn-black-solid btn-sm" id="sfSub">${isEdit ? '保存修改' : '创建并生成密码'}</button></div>`,
