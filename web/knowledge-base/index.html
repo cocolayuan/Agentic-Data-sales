@@ -1205,6 +1205,7 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
 }
 .s2-select {
   height: 42px;
+  line-height: 42px;
   padding: 0 16px;
   border: 0;
   border-radius: var(--radius-pill);
@@ -1213,6 +1214,7 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  vertical-align: middle;
   transition: background-color 0.18s;
 }
 .s2-select:hover { background-color: var(--surface-2); }
@@ -2157,6 +2159,7 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
 
 
 
+
 </head>
 <body>
 <header class="s2-header">
@@ -2444,6 +2447,7 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
       { id: 102, folderId: 1, publicFolderId: null, displayName: 'Q4内容中台年度复盘汇报.pptx', tags: ['汇报', '内部'], contentType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', category: 'document', formatLabel: '演示文稿', sizeBytes: 28400000, durationSec: null, isPublic: false, ownerName: 'Nico', updatedAt: '2026-12-10 11:05' },
       { id: 103, folderId: 1, publicFolderId: 22, displayName: '2026海外达人投放报价基准表.xlsx', tags: ['报价', '达人'], contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', category: 'document', formatLabel: '表格', sizeBytes: 1840000, durationSec: null, isPublic: true, ownerName: 'Eva', updatedAt: '2026-12-09 17:45' },
       { id: 104, folderId: 1, publicFolderId: null, displayName: 'FansAI_Sky色盘视觉规范_v3.1.pdf', tags: ['设计规范', 'Sky'], contentType: 'application/pdf', category: 'pdf', sizeBytes: 14600000, durationSec: null, isPublic: false, ownerName: 'Kora', updatedAt: '2026-12-09 15:18' },
+      { id: 110, folderId: 1, publicFolderId: 2, displayName: 'FansAI_Sky2_品牌视觉主KV_4K.png', tags: ['品牌KV', '视觉规范'], contentType: 'image/png', category: 'image', sizeBytes: 12400000, durationSec: null, isPublic: true, ownerName: 'Kora', updatedAt: '2026-12-10 15:10', coverImg: A.aotos },
       { id: 105, folderId: 1, publicFolderId: null, displayName: '品牌片头BGM_无损母带.wav', tags: ['音频', 'BGM'], contentType: 'audio/wav', category: 'audio', sizeBytes: 42100000, durationSec: 128, isPublic: false, ownerName: 'Leo C', updatedAt: '2026-12-08 16:30' },
       { id: 106, folderId: 1, publicFolderId: null, displayName: '展会KV分层源文件包.zip', tags: ['展会', '源文件'], contentType: 'application/zip', category: 'archive', sizeBytes: 612000000, durationSec: null, isPublic: false, ownerName: 'Kora', updatedAt: '2026-12-07 19:02' },
       { id: 107, folderId: 10, publicFolderId: 25, displayName: 'ChouChou_品牌内容片_竖版9x16.mp4', tags: ['竖版', '社媒'], contentType: 'video/mp4', category: 'video', sizeBytes: 156000000, durationSec: 42, isPublic: true, ownerName: 'Caicai', updatedAt: '2026-12-09 16:12', coverImg: A.chouchou },
@@ -3846,11 +3850,16 @@ svg:not(.brand-logo):not(.ufo-mark):not(.dm-svg) { width: 16px; height: 16px; fl
     const q = state.fileSearch.trim().toLowerCase();
     const cat = state.fileCategory, tag = state.fileTag;
 
+    const isFiltering = cat !== 'all' || !!tag || !!q;
+    const isRoot = curId === (isPub ? 2 : 1);
     let folders = state.folders.filter(f => f.parentId === curId && f.isPublic === isPub && cat === 'all' && !tag && (!q || f.name.toLowerCase().includes(q)));
     const curFolder = state.folders.find(f => f.id === curId);
     const sharedSrc = curFolder?.sharedSourceFolderId || null;
+    const mineFolderIds = new Set([1, ...state.folders.filter(fd => !fd.isPublic).map(fd => fd.id)]);
     let files = state.files.filter(fl => {
-      const inFolder = isPub ? ((fl.isPublic && fl.publicFolderId === curId) || (sharedSrc && fl.folderId === sharedSrc)) : (fl.folderId === curId);
+      const inFolder = (isFiltering && isRoot)
+        ? (isPub ? !!fl.isPublic : mineFolderIds.has(fl.folderId))
+        : (isPub ? ((fl.isPublic && fl.publicFolderId === curId) || (sharedSrc && fl.folderId === sharedSrc)) : (fl.folderId === curId));
       if (!inFolder) return false;
       if (cat !== 'all' && fl.category !== cat) return false;
       if (tag && !(fl.tags || []).includes(tag)) return false;
