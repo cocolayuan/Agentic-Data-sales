@@ -33620,30 +33620,37 @@ html,body {background: var(--sky-paper) !important}
   --sky-heading-font:SkySatoshi,geistSans,"Helvetica Neue",sans-serif;
   --sky-accent:#00E1FF;
 }
-.sky-heading {padding:clamp(17px,1.55vw,25px) 0 clamp(20px,1.73vw,28px)}
-.sky-heading h1 {
-  display:flex; align-items:baseline; color:#050607;
-  font:900 clamp(36px,3.26vw,52px)/1.06 var(--sky-heading-font);
-  letter-spacing:-.044em; gap:.095em;
+/* FansAI shared masthead. Keep the cloud a separate replay control. */
+.sky-masthead {padding-left:48px}
+@media(max-width:1160px){.sky-masthead {padding-left:24px}}
+.sky-brand {
+  display:inline-flex; align-items:center; gap:8px;
+  color:#08131A; white-space:nowrap; -webkit-font-smoothing:antialiased;
 }
-.sky-heading h1>span {white-space:nowrap}
-.sky-heading p.sky-heading-cn {
-  color:#647585; margin:7px 0 0 2px; font-size:14px;
-  line-height:1.35; font-weight:450; letter-spacing:.055em;
+.sky-brand-home {
+  display:inline-flex; align-items:center; gap:18px;
+  text-decoration:none; color:inherit;
+  font:750 16px/1.5 "Satoshi","Geist",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  letter-spacing:-.02em;
 }
-.sky-heading button.sky-title-dot {
-  position:relative; flex:none; padding:0; border:none; font:inherit;
+.sky-brand .brand-logo {display:block; flex:none; width:98px; height:auto}
+.sky-brand button.sky-title-dot {
+  display:grid; place-items:center; position:relative; flex:none; align-self:center;
+  padding:0; margin:0; border:0; border-radius:6px; background:transparent;
+  width:24px; height:24px; color:#1AAFD1; opacity:1;
   appearance:none; cursor:pointer; overflow:visible; touch-action:manipulation;
-  width:.235em; height:.235em; margin-bottom:.096em; background:#04cbe3;
 }
-.sky-title-dot::before {
+.sky-brand .sky-title-dot::before {
   content:""; position:absolute; left:50%; top:50%;
-  width:32px; height:32px; transform:translate(-50%,-50%); border-radius:50%;
+  width:36px; height:36px; transform:translate(-50%,-50%);
 }
-.sky-title-dot::after {
-  content:""; position:absolute; inset:-1px; pointer-events:none;
-  border-radius:50%; background:#03c8de; opacity:0;
+.sky-brand .ufo-mark {
+  display:block; width:100%; height:14px; transform:translateY(1px); pointer-events:none;
 }
+.sky-brand button.sky-title-dot:disabled {cursor:default}
+.sky-brand :focus-visible {outline:2px solid #1AAFD1; outline-offset:3px}
+.sky-heading {padding:clamp(17px,1.55vw,25px) 0 clamp(20px,1.73vw,28px)}
+.sky-heading h1 {margin:0; color:#08131A; font-size:23px; font-weight:650; line-height:1.3; letter-spacing:0}
 .sky-new {border-radius:50vw; font-size:15px; min-width:146px; height:48px; gap:8px;
   font-weight:550; box-shadow:none}
 .sky-new svg {width:20px;height:20px}
@@ -33715,14 +33722,10 @@ html,body {background: var(--sky-paper) !important}
   .sky-count {margin-left:7.4%}
 }
 @media (max-width:767px) {
-  .sky-masthead {height:60px;padding-inline:18px}
-  .sky-brand {gap:7px}
-  .sky-brand>span {font-size:12px}
-  .sky-brand img {width:86px}
+  .sky-masthead {height:60px; padding-inline:18px; gap:10px}
   .sky-main {padding-inline:18px}
   .sky-heading {padding:15px 0 18px; gap:6px;align-items:center}
-  .sky-heading h1 {font-size:clamp(24px,6.95vw,34px)}
-  .sky-heading p.sky-heading-cn {font-size:12px; margin:4px 0 0 1px}
+  .sky-heading h1 {font-size:20px}
   .sky-new {font-size:13px;min-width:107px;height:39px;gap:5px}
   .sky-new svg {width:16px;height:16px}
   .sky-layout {gap:16px}
@@ -33734,33 +33737,57 @@ html,body {background: var(--sky-paper) !important}
   .sky-list-toolbar {padding:16px 18px 14px;gap:12px}
   .sky-list-toolbar h2 {font-size:20px!important}
 }
+@media (max-width:425px) {
+  .sky-brand-home {gap:12px; font-size:15px}
+  .sky-brand .brand-logo {width:86px}
+  .sky-brand {gap:6px}
+}
 @media (max-width:369px) {
   .sky-main,.sky-masthead {padding-inline:13px}
-  .sky-heading h1 {font-size:clamp(21px,6.48vw,24px)}
+  .sky-brand-home {gap:8px; font-size:13px}
+  .sky-brand .brand-logo {width:72px}
+  .sky-brand button.sky-title-dot {width:20px}
   .sky-new {min-width:94px;height:36px; font-size:12px}
   .sky-scope-tabs {gap:8px}
   .sky-scope-tab {height:65px}
   .sky-scope-en {font-size:12.75px}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .sky-title-dot:hover::after, .sky-title-dot:focus-visible::after {
-    transform:scale(2.35);opacity:.17;transition:opacity 150ms,transform 180ms;
+  /* Small-scale version of the reference page's sceneIconFloat and orbPop. */
+  .sky-brand .ufo-mark {animation:skyCloudFloat 4.8s ease-in-out infinite}
+  @keyframes skyCloudFloat {
+    0%,100% {transform:translateY(1px) rotate(0)}
+    50% {transform:translateY(-1.5px) rotate(1.6deg)}
   }
-  .sky-title-dot[data-take]::after {
-    transform:scale(var(--halo,1));opacity:var(--alpha,0);transition:none;
+  .sky-brand button.sky-title-dot {transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .sky-brand button.sky-title-dot:is(:hover,:focus-visible):enabled {
+    transform:translateY(-1px) scale(1.1) rotate(-5deg);
+  }
+  .sky-brand button.sky-title-dot[data-take] {
+    animation:skyCloudPop .48s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes skyCloudPop {
+    from {transform:scale(.82) rotate(-8deg)}
+    55% {transform:scale(1.08) rotate(4deg)}
+    /* Finish at the live hover/focus transform if the pointer is still on the cloud. */
   }
   #offline-app[data-entrance="armed"] .sky-scope-tab,
   #offline-app[data-entrance="armed"] .sky-approval-row {opacity:0}
-}
-@media (prefers-reduced-motion:reduce) {
-  .sky-heading button.sky-title-dot {cursor:default}
 }
 @media (forced-colors:active) {
   .sky-trace{display:none}
   .sky-scope-tab {border:1px solid ButtonText}
   .sky-scope-tab[aria-current=page] {border:3px solid Highlight}
 }
-</style></head><body><div class="sky-page"><header class="sky-masthead"><a class="sky-brand" href="#" aria-label="FansAI 审批中心"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iMjgiIHZpZXdCb3g9IjAgMCA4MCAyOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTI3LjUxODYgMjUuMDAxSDI0LjQ2MTlWMjMuNDQ2M0MyNC40NjE5IDIzLjQ0NjMgMjQuNDU3OSAyMy40NTAzIDI0LjQ1NTEgMjMuNDUzMUMyMS4zMTIyIDI1LjgwOTYgMTYuODM4NSAyNS4zODQ4IDE0LjE5NTMgMjIuNDc4NUMxMS41NTIzIDE5LjU3MjQgMTEuNTUyNCAxNS4wOCAxNC4xOTUzIDEyLjE3MzhDMTYuOTg0NiA5LjEwNzUyIDIxLjY0NzcgOC45ODMzNSAyNC40NTUxIDExLjE5OTJDMjQuNDU3NyAxMS4yMDE4IDI0LjQ1OTIgMTEuMjAzNyAyNC40NjE5IDExLjIwNTFWOS42Njc5N0gyNy41MTg2VjI1LjAwMVpNMzYuNzE0OCA5LjY2Nzk3QzQwLjk0NDcgOS42NjgwMiA0NC4zNzMgMTMuMDk2MyA0NC4zNzMgMTcuMzI2MlYyNS4wMDFINDEuMzE2NFYxNy4zMzRDNDEuMzE2MiAxNC43ODg1IDM5LjI1NjIgMTIuNzI0NyAzNi43MTQ4IDEyLjcyNDZDMzQuMTczNCAxMi43MjQ2IDMyLjExMzUgMTQuNzg4NCAzMi4xMTMzIDE3LjMzNFYyNS4wMDFIMjkuMDU2NlYxNy4zMjYyQzI5LjA1NjYgMTMuMDk2MyAzMi40ODQ5IDkuNjY3OTcgMzYuNzE0OCA5LjY2Nzk3Wk03MS45NjQ4IDI1LjAwMUg2OC44OTE2VjIzLjQ2MTlINjguODkwNkM2NS43MzI1IDI1LjgyMSA2MS4yOTY4IDI1LjM5NzIgNTguNjQyNiAyMi40Nzg1QzU1Ljk4NTUgMTkuNTU3IDU1Ljk4NTYgMTUuMDk1NCA1OC42NDI2IDEyLjE3MzhDNjEuMjk2OSA5LjI1NTEgNjUuNzMzNCA4LjgzMTg2IDY4Ljg5MTYgMTEuMTkyNFY5LjY2Nzk3SDcxLjk2NDhWMjUuMDAxWk0xMC42NjYgNS4wNzMyNEM4LjEyODgzIDUuMDczNDggNi4wNzMyNCA3LjEyNjUzIDYuMDczMjQgOS42NTgyVjkuNjY2MDJIMTAuNjY2VjEyLjczOTNINi4wNzMyNFYyNC45OTlIM1Y5LjY2NjAyQzMuMDAwMjQgNS40MzIyOCA2LjQzMjI4IDIuMDAwMjQgMTAuNjY2IDJWNS4wNzMyNFpNNzMuNTAxIDkuODE4MzZDNzQuNTEwMSA5LjYxNzkzIDc1LjU0ODUgOS42MTc5MyA3Ni41NTc2IDkuODE4MzZWMjQuODM0Qzc1LjU0ODUgMjUuMDM0NCA3NC41MTAxIDI1LjAzNDQgNzMuNTAxIDI0LjgzNFY5LjgxODM2Wk00OS4yMDIxIDkuODM5ODRDNTEuMzkyOSA5LjE4ODQ2IDUzLjcyOTggMTAuMjQ2MSA1NC42ODc1IDEyLjMyMTNWMTIuMzIzMkM1NC43MTggMTIuMzc3NSA1NC43MzU0IDEyLjQ0MDEgNTQuNzM1NCAxMi41MDY4QzU0LjczNTIgMTIuNjY2NyA1NC42MzYxIDEyLjgwMTggNTQuNDk3MSAxMi44NTc0QzUzLjM5OTQgMTMuNDkyNCA1Mi41OTU0IDEzLjk1MzYgNTIuNTIzNCAxMy45OTEyQzUyLjUyMzQgMTMuOTkxMiA1Mi40MzczIDE0LjAyNTIgNTIuMzg1NyAxNC4wMzIyQzUyLjMzNDIgMTQuMDQwNiA1Mi4yNjcgMTQuMDM2MSA1Mi4yMSAxNC4wMTY2QzUyLjE1MyAxMy45OTcxIDUyLjEyNjMgMTMuOTc3MyA1Mi4wODU5IDEzLjk0NTNDNTIuMDQ2IDEzLjkxNDkgNTIuMDA4OSAxMy44NjU3IDUxLjk5NjEgMTMuODQ4NkM1MS45ODU1IDEzLjgzMjggNTEuOTYyMyAxMy43NzI3IDUxLjk2IDEzLjc2NjZDNTEuNzEzNiAxMy4wMjYxIDUwLjk0NzMgMTIuNTkxMiA1MC4xODQ2IDEyLjc1NjhDNDkuNDIxOSAxMi45MjQgNDguOTA2NyAxMy42Mzg0IDQ4Ljk5MDIgMTQuNDE1QzQ5LjA3MzggMTUuMTkwMiA0OS43MyAxNS43NzkzIDUwLjUxMDcgMTUuNzc5M0M1Mi43OTYxIDE1Ljc3OTQgNTQuNzM2IDE3LjQ1OCA1NS4wNjQ1IDE5LjcxOTdDNTUuMzkyNyAyMS45ODEyIDU0LjAxMTIgMjQuMTQwOSA1MS44MTkzIDI0Ljc5MUM0OS42Mjg2IDI1LjQ0MjQgNDcuMjkxNyAyNC4zODQ3IDQ2LjMzNCAyMi4zMDk2QzQ2LjMzNCAyMi4zMDk2IDQ2LjMxNTMgMjIuMjQzOCA0Ni4zMTI1IDIyLjIxODhDNDYuMzA4NCAyMi4xOTIzIDQ2LjMwOTcgMjIuMTM5OSA0Ni4zMTI1IDIyLjEwOTRDNDYuMzEzOSAyMi4wODAxIDQ2LjMyNDIgMjIuMDQ0OSA0Ni4zMjQyIDIyLjA0NDlDNDYuMzUyMSAyMS45NTMzIDQ2LjQxMTMgMjEuODczOSA0Ni40OTMyIDIxLjgyNTJDNDYuNDk0NiAyMS44MjM4IDQ2LjQ5NjcgMjEuODIzNyA0Ni40OTggMjEuODIyM0w0OC40OTggMjAuNjcyOUM0OC41NDMyIDIwLjY1MSA0OC42Mjk3IDIwLjYzMTUgNDguNjMyOCAyMC42MzA5QzQ4LjY2MDYgMjAuNjIzOSA0OC42ODU4IDIwLjYyMzEgNDguNzA4IDIwLjYyM0M0OC44NzA5IDIwLjYyMyA0OS4wMDkyIDIwLjczIDQ5LjA2MzUgMjAuODc4OUg0OS4wNjU0QzQ5LjMxNiAyMS42MTA5IDUwLjA3NzUgMjIuMDM4MSA1MC44MzU5IDIxLjg3NEM1MS41OTg3IDIxLjcwNyA1Mi4xMTM4IDIwLjk5MjUgNTIuMDMwMyAyMC4yMTU4QzUxLjk0NjYgMTkuNDQwOCA1MS4yOTE0IDE4Ljg1MjYgNTAuNTEwNyAxOC44NTI1QzQ4LjIyNTQgMTguODUyNSA0Ni4yODQ3IDE3LjE3MzcgNDUuOTU2MSAxNC45MTIxQzQ1LjYyNzYgMTIuNjUwMyA0Ny4wMSAxMC40ODk5IDQ5LjIwMjEgOS44Mzk4NFpNMTkuODYwNCAxMi43MjQ2QzE3LjMxODggMTIuNzI0NiAxNS4yNTg4IDE0Ljc4NDYgMTUuMjU4OCAxNy4zMjYyQzE1LjI1ODggMTkuODY3NyAxNy4zMTg4IDIxLjkyNzcgMTkuODYwNCAyMS45Mjc3QzIyLjQwMTggMjEuOTI3NyAyNC40NjE5IDE5Ljg2NzcgMjQuNDYxOSAxNy4zMjYyQzI0LjQ2MTkgMTQuNzg0NyAyMi40MDE5IDEyLjcyNDcgMTkuODYwNCAxMi43MjQ2Wk02NC4zMDc2IDEyLjcyNDZDNjEuNzY2IDEyLjcyNDYgNTkuNzA2MSAxNC43ODQ2IDU5LjcwNjEgMTcuMzI2MkM1OS43MDYxIDE5Ljg2NzcgNjEuNzY2MSAyMS45Mjc3IDY0LjMwNzYgMjEuOTI3N0M2Ni44NDg5IDIxLjkyNzUgNjguOTA5MSAxOS44Njc1IDY4LjkwOTIgMTcuMzI2MkM2OC45MDkyIDE0Ljc4NDggNjYuODQ5IDEyLjcyNDggNjQuMzA3NiAxMi43MjQ2WiIgZmlsbD0iIzA1MEUwRCIvPgo8L3N2Zz4K" alt="FansAI"><span>数据中台</span></a><div class="sky-header-meta"><span class="sky-preview"><i></i>本地交互预览</span><span class="sky-admin">FansAI Admin</span></div></header><main class="sky-main"><section class="sky-heading"><div><h1><span lang="en">Approval Center</span><button type="button" class="sky-title-dot" aria-label="重播数据入场动画" title="重播数据入场动画"></button></h1><p class="sky-heading-cn">审批中心</p></div><button class="sky-new" type="button" onclick="document.querySelector('.sky-launch-source button')?.click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>发起审批</button></section><div id="offline-app"></div><footer class="sky-footer"><span>示例预览 · 保留原始业务数据</span><span>审批操作仅作本地演示</span></footer></main></div>
+</style></head><body><div class="sky-page"><header class="sky-masthead"><div class="sky-brand">
+  <a class="sky-brand-home" href="#" aria-label="FansAI Approval Center · 审批中心">
+    <svg class="brand-logo" aria-hidden="true" width="80" height="28" viewBox="0 0 80 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M27.5186 25.001H24.4619V23.4463C24.4619 23.4463 24.4579 23.4503 24.4551 23.4531C21.3122 25.8096 16.8385 25.3848 14.1953 22.4785C11.5523 19.5724 11.5524 15.08 14.1953 12.1738C16.9846 9.10752 21.6477 8.98335 24.4551 11.1992C24.4577 11.2018 24.4592 11.2037 24.4619 11.2051V9.66797H27.5186V25.001ZM36.7148 9.66797C40.9447 9.66802 44.373 13.0963 44.373 17.3262V25.001H41.3164V17.334C41.3162 14.7885 39.2562 12.7247 36.7148 12.7246C34.1734 12.7246 32.1135 14.7884 32.1133 17.334V25.001H29.0566V17.3262C29.0566 13.0963 32.4849 9.66797 36.7148 9.66797ZM71.9648 25.001H68.8916V23.4619H68.8906C65.7325 25.821 61.2968 25.3972 58.6426 22.4785C55.9855 19.557 55.9856 15.0954 58.6426 12.1738C61.2969 9.2551 65.7334 8.83186 68.8916 11.1924V9.66797H71.9648V25.001ZM10.666 5.07324C8.12883 5.07348 6.07324 7.12653 6.07324 9.6582V9.66602H10.666V12.7393H6.07324V24.999H3V9.66602C3.00024 5.43228 6.43228 2.00024 10.666 2V5.07324ZM73.501 9.81836C74.5101 9.61793 75.5485 9.61793 76.5576 9.81836V24.834C75.5485 25.0344 74.5101 25.0344 73.501 24.834V9.81836ZM49.2021 9.83984C51.3929 9.18846 53.7298 10.2461 54.6875 12.3213V12.3232C54.718 12.3775 54.7354 12.4401 54.7354 12.5068C54.7352 12.6667 54.6361 12.8018 54.4971 12.8574C53.3994 13.4924 52.5954 13.9536 52.5234 13.9912C52.5234 13.9912 52.4373 14.0252 52.3857 14.0322C52.3342 14.0406 52.267 14.0361 52.21 14.0166C52.153 13.9971 52.1263 13.9773 52.0859 13.9453C52.046 13.9149 52.0089 13.8657 51.9961 13.8486C51.9855 13.8328 51.9623 13.7727 51.96 13.7666C51.7136 13.0261 50.9473 12.5912 50.1846 12.7568C49.4219 12.924 48.9067 13.6384 48.9902 14.415C49.0738 15.1902 49.73 15.7793 50.5107 15.7793C52.7961 15.7794 54.736 17.458 55.0645 19.7197C55.3927 21.9812 54.0112 24.1409 51.8193 24.791C49.6286 25.4424 47.2917 24.3847 46.334 22.3096C46.334 22.3096 46.3153 22.2438 46.3125 22.2188C46.3084 22.1923 46.3097 22.1399 46.3125 22.1094C46.3139 22.0801 46.3242 22.0449 46.3242 22.0449C46.3521 21.9533 46.4113 21.8739 46.4932 21.8252C46.4946 21.8238 46.4967 21.8237 46.498 21.8223L48.498 20.6729C48.5432 20.651 48.6297 20.6315 48.6328 20.6309C48.6606 20.6239 48.6858 20.6231 48.708 20.623C48.8709 20.623 49.0092 20.73 49.0635 20.8789H49.0654C49.316 21.6109 50.0775 22.0381 50.8359 21.874C51.5987 21.707 52.1138 20.9925 52.0303 20.2158C51.9466 19.4408 51.2914 18.8526 50.5107 18.8525C48.2254 18.8525 46.2847 17.1737 45.9561 14.9121C45.6276 12.6503 47.01 10.4899 49.2021 9.83984ZM19.8604 12.7246C17.3188 12.7246 15.2588 14.7846 15.2588 17.3262C15.2588 19.8677 17.3188 21.9277 19.8604 21.9277C22.4018 21.9277 24.4619 19.8677 24.4619 17.3262C24.4619 14.7847 22.4019 12.7247 19.8604 12.7246ZM64.3076 12.7246C61.766 12.7246 59.7061 14.7846 59.7061 17.3262C59.7061 19.8677 61.7661 21.9277 64.3076 21.9277C66.8489 21.9275 68.9091 19.8675 68.9092 17.3262C68.9092 14.7848 66.849 12.7248 64.3076 12.7246Z" fill="#050E0D"/>
+</svg>
+    <span lang="en">Approval Center</span>
+  </a>
+  <button type="button" class="sky-title-dot" aria-label="重播数据入场动画" title="重播数据入场动画"><svg class="ufo-mark" viewBox="0 0 431.6 236.1" aria-hidden="true"><path fill="currentColor" d="M155 213.3c9.1-7.8 20-13.6 31.5-17.1 12.3-3.7 25.3-2.2 37.8-2.6 15.5-.4 31-1.2 46.5-2.7 34.7-3.2 70.1-7.8 103-19.8 14.8-5.4 33.4-12.5 44.2-23.8 6.4-6.4 12.3-12.3 13.4-21.8 3.5-30-35.8-40.3-55.3-52.8-11.2-7.2-19.2-18.8-30.5-28.1C302 10.5 244.9-5.2 189.9 1.5c-36.7 4.5-72.1 18.8-100.6 40.5-12.8 9.8-23.3 22.8-34.7 31.5-10.7 8.1-23.7 11.4-34.5 18.4C8.9 99.1-1.9 110.2.4 126.7c2.9 20.6 25.4 33.2 43.9 40.6 18.2 7.3 37.6 12.1 56 15.2 10.5 1.8 13.5 11.8 11.6 20.5-2.1 9.5-13.3 12.7-12 22.7 1.3 10.2 13.5 13 21 9.1 12.4-5.5 23.9-12.8 34.1-21.5Z"/></svg></button>
+</div><div class="sky-header-meta"><span class="sky-preview"><i></i>本地交互预览</span><span class="sky-admin">FansAI Admin</span></div></header><main class="sky-main"><section class="sky-heading"><h1>审批中心</h1><button class="sky-new" type="button" onclick="document.querySelector('.sky-launch-source button')?.click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>发起审批</button></section><div id="offline-app"></div><footer class="sky-footer"><span>示例预览 · 保留原始业务数据</span><span>审批操作仅作本地演示</span></footer></main></div>
 <script id="sky-data-motion">
 (() => {
   'use strict';
