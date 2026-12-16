@@ -27,6 +27,7 @@ FansAI 桌面端新品牌视觉（Sky 2 · 极简纯白画布 + 天蓝 × 纯黑
 | --- | --- | --- |
 | **[知识库 · Knowledge Base](https://cocolayuan.github.io/Agentic-Data-sales/web/knowledge-base/)** | 汇总入口，内置顶部四模块切换：**案例库**（精选舞台自动轮播与成片筛选）、**公共库**（团队共享目录与文件资产）、**我的文件**（个人空间与一键公开同步）与**分享管理**（24 位随机密码外链与访客回传）。 | 点击进入后在顶部自由切换 4 个 Tab 体验点阵数据与 3D 图标联动；支持列表/框体双视图、多选呼出底部操作岛、拖拽上传、多版本成片播放及访客加密外链预览。 |
 | **[审批中心](https://cocolayuan.github.io/Agentic-Data-sales/web/%E5%AE%A1%E6%89%B9%E4%B8%AD%E5%BF%83.html)** | 审批中心交互预览 | 切换待审批、已审批、抄送和我提交的审批，查看详情。 |
+| **[工作台 · Workspace](https://cocolayuan.github.io/Agentic-Data-sales/web/workspace/)** | Sai 互动工作台，集中查看今日待办、常用应用和最近打开的应用。 | 移动鼠标或在输入框打字，观察 Sai 的目光和双手跟随。按 ⌘ K 搜索应用，点击星标收藏。 |
 
 ## Mobile（移动端分析与工作台）
 
