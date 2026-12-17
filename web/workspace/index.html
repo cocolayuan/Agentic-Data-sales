@@ -2668,43 +2668,40 @@ html[data-sai-sort] #favorites{user-select:none}
 <script id="sai-doodle">
 (function(){
 'use strict';
-/* In every pose the index pad sits at the hardware pointer. All five
-   silhouettes have matching cubic handles for continuous finger motion. */
+/* The hotspot is (0,0) at the index tip. Keep matching cubic segments
+   across poses so the palm stays round while fingers move independently. */
+const palm=[
+ 'C 53.5 65 50.8 71.3 46.6 76.1 C 42.4 80.9 35.2 85 27.1 85 C 19 85 12.8 81.8 8.1 76.8 C 3.4 71.8 .7 64.7 -3.1 58.7',
+ 'C -6.9 52.7 -10.2 50.3 -13 46.3 C -15.8 42.3 -13.4 37.4 -8.6 37.3 C -3.8 37.2 .5 40.1 4.1 44.4 Z'
+];
+const index='M 4.1 44.4 C 1.6 35.2 -4.3 19.6 -6.4 11.2 C -8 4.8 -5 0 0 0 C 7.1 0 9.1 8.8 14.1 22.4';
+const knuckles=[
+ 'C 17 18.5 22.6 18.7 26.1 22.4 C 27.3 23.7 28 25 28.5 26.6 C 32.3 23.4 37.5 25 40 29',
+ 'C 40.9 30.4 41.3 31.6 41.6 33.1 C 46.4 31.5 50.6 35.7 52.2 41.5 C 53.8 47.3 54.3 52.4 53.5 59'
+];
+const folds='M14.1 22.4 Q15.6 26.4 16.3 30.1 M28.5 26.6 Q29.4 29.2 29.8 32.6 M41.6 33.1 Q42 35 41.8 37.5';
 const shapes={
- point:[
- 'M 2.8 40.2 C 1.1 32.8 -2.8 18.7 -4.9 10.4 C -6.4 4.5 -4.3 .3 .2 0 C 7.1 -.5 8.7 8.4 13.1 21.6',
- 'C 16.2 19.1 21.4 19 24.6 22.4 C 25.4 23.3 26 24.4 26.6 25.8 C 30.7 22.5 36.3 24 38.5 28.3',
- 'C 39.1 29.4 39.4 30.4 39.8 31.8 C 45 30.9 48.5 34.3 49.1 40.5 C 49.7 46.7 49.8 53.5 49.1 60',
- 'C 48.5 65.6 48.7 71.3 46.1 75.6 C 43.5 79.9 38.9 81.5 31.9 83.4 C 24.9 85.3 19.2 86.8 14.4 84.5 C 9.6 82.2 8.3 78 4 72.1',
- 'C -.3 66.2 -2.5 60.5 -6.8 53.3 C -9.4 49 -12.3 45.6 -14.7 42.1 C -17.3 38.3 -16.5 34.3 -13 33 C -8 31.1 -2.8 36 2.8 40.2 Z',
- 'M13.1 21.6 Q14 24.7 15 27.5 M26.6 25.8 Q27.5 28 27.9 30.5 M39.8 31.8 Q40.4 33.4 40.6 35.5'],
+ point:[index,...knuckles,...palm,folds],
+ // A little give at the pad, keeping the tip extended and the thumb still.
  push:[
- 'M 3.5 35.9 C 1.1 27.5 -1.9 17.1 -4.9 10 C -7.1 4.8 -4.1 .4 0 0 C 5.8 -.6 9.3 6.4 14.8 17.7',
- 'C 18.2 15.6 23.4 16.3 26.2 19.5 C 27.1 20.6 27.5 21.3 28 22.8 C 32 19.4 37.4 21.1 39.8 25.2',
- 'C 40.5 26.4 40.8 27.5 41.2 28.8 C 46.7 28.3 50 32.3 50.3 38.1 C 50.6 43.9 50.8 49.9 50.1 56.2',
- 'C 49.5 61.6 49.4 67 46.9 71.2 C 44.4 75.4 39.6 77.1 32.6 79 C 25.6 80.9 19.8 82.3 15 80 C 10.2 77.7 8.9 73.5 4.6 67.6',
- 'C .3 61.7 -1.8 56.3 -6.1 49.1 C -8.7 44.8 -11.5 41.7 -13.9 38.2 C -16.5 34.4 -15.7 30.4 -12.2 29.1 C -7.8 27.5 -2 31.4 3.5 35.9 Z',
- 'M14.8 17.7 Q15.9 20.1 16.6 22.8 M28 22.8 Q28.9 25.1 29.4 27 M41.2 28.8 Q41.8 30.7 42.1 32.3'],
+ 'M 4.1 44.4 C 1.6 34.6 -4.5 19 -7 11 C -8.9 4.9 -5.6 0 0 0 C 6.9 0 10.1 8.4 14.1 22.4',
+ ...knuckles,...palm,folds],
  two:[
- 'M 2.8 40.2 C 1.1 32.8 -2.8 18.7 -4.9 10.4 C -6.4 4.5 -4.3 .3 .2 0 C 7.3 -.5 9.5 11.8 15 26.1',
- 'C 15.7 17.7 11.9 4.9 17.2 1.8 C 21.3 -.6 26.6 1.6 28.1 9.1 C 29.3 15.1 29.8 20 31.3 25.6',
- 'C 36.1 22.7 40.5 25.3 42.2 31.3 C 47.4 30.2 50.7 34.7 51 40.2 C 51.3 45.7 50.5 53.4 49.9 59.7',
- 'C 49.3 65.3 49 71.3 46.4 75.6 C 43.8 79.9 39.2 81.5 32.2 83.4 C 25.2 85.3 19.2 86.8 14.4 84.5 C 9.6 82.2 8.3 78 4 72.1',
- 'C -.3 66.2 -2.5 60.5 -6.8 53.3 C -9.4 49 -12.3 45.6 -14.7 42.1 C -17.3 38.3 -16.5 34.3 -13 33 C -8 31.1 -2.8 36 2.8 40.2 Z',
- 'M15 26.1 Q15.3 27.1 15.4 28.2 M31.3 25.6 Q32 28 32.2 31 M42.2 31.3 Q42.6 33.3 42.8 35.1'],
+ 'M 4.1 44.4 C 1.6 35.2 -4.3 19.6 -6.4 11.2 C -8 4.8 -5 0 0 0 C 7.1 0 9.4 10.4 15.5 27',
+ 'C 14.4 17.1 10.8 5.7 16.7 2.6 C 21.4 .1 26.9 2.8 28.6 10.3 C 30 16.4 31 22.1 32.2 27.8',
+ 'C 36.4 25.4 41.3 28.2 42.2 33.6 C 46.7 32.6 50.7 36.2 52.2 41.5 C 53.8 47.3 54.3 52.4 53.5 59',
+ ...palm,'M15.5 27 Q15.8 28.6 16.2 30.1 M32.2 27.8 Q32.7 30.1 33 33.1 M42.2 33.6 Q42.6 35.5 42.6 37.7'],
  open:[
- 'M 3 41 C .6 32 -3 18.7 -5 10.4 C -6.4 4.5 -4.3 .3 .2 0 C 7.3 -.5 9.2 10.7 14.8 24',
- 'C 15.3 15.4 10.8 1.1 17.2 -2 C 22.1 -4.5 26.5 -.8 27.9 6.9 C 29.1 13.5 29.3 19.4 30.7 24',
- 'C 32.1 17.5 31.1 5.2 38.3 5.5 C 46 5.8 43.3 21 44 29.1 C 47.4 20.7 54.9 14.8 57.9 23.8',
- 'C 60.9 32.8 52.6 65 48.7 73 C 45.9 78.7 40.3 81.1 32.8 83.2 C 25.3 85.3 19.2 86.8 14.4 84.5 C 9.6 82.2 8.3 78 4 72.1',
- 'C -.3 66.2 -4.1 60.7 -8.7 55.3 C -12.3 51.1 -17 47.9 -19.7 43.2 C -22.3 38.6 -19.8 34.9 -16.6 34 C -11.4 32.6 -4.6 37 3 41 Z',
- 'M14.8 24 Q15.2 25.6 15.5 27 M30.7 24 Q31.2 26.4 31.5 28 M44 29.1 Q43.6 31 43.4 32.6'],
+ 'M 4.1 44.4 C 1.6 35.2 -4.3 19.6 -6.4 11.2 C -8 4.8 -5 0 0 0 C 7.1 0 9 10.2 14.9 25',
+ 'C 14 15.7 10.8 1.5 17.1 -1.8 C 22.2 -4.5 27.1 -.4 28.1 6.8 C 29 13.5 29.5 19.2 30.7 24.3',
+ 'C 31.7 15.4 30.9 5.2 38.2 5.5 C 46.2 5.8 44.1 21.4 44.5 29.1 C 52.6 13.3 64.5 18.8 53.5 59',
+ ...palm,'M14.9 25 Q15.5 27.6 16 28.6 M30.7 24.3 Q31 26.4 31.3 28.2 M44.5 29.1 Q43.8 31.1 43.5 32.7'],
  fist:[
- 'M 0 29 C -1.2 23 -4.8 16.2 -5 10.3 C -5.2 4.4 -2.2 .6 2 0 C 8 -.9 11.8 3.4 14 9',
+ 'M 1.4 30.9 C -.8 23.7 -4.8 16.2 -5 10.3 C -5.2 4.4 -2.2 .6 2 0 C 8 -.9 11.8 3.4 14 9',
  'C 14.3 1.1 19.7 -3.9 25.1 -.4 C 27.1 .9 28.7 3.9 29.8 8.1 C 33.3 3.3 39 4.1 41.3 9.3',
- 'C 42.1 11.1 42.5 12.6 43 15 C 48.7 13.7 52.4 18.4 52.7 25 C 53 31.6 51.2 39.6 50.1 45.7',
- 'C 49 51.8 48.2 57 45.6 61.3 C 43 65.6 38.6 67 31.6 68.9 C 24.6 70.8 19.2 72.4 14.4 70.1 C 9.6 67.8 8.3 63.6 4 57.7',
- 'C -.3 51.8 -3.3 46.1 -6.9 39.8 C -10.1 34.2 -13.3 31 -14 26.5 C -14.7 22 -12.8 19.2 -9.4 19.1 C -5.2 19 -2.8 24 0 29 Z',
+ 'C 42.1 11.1 42.5 12.6 43 15 C 48.7 13.7 52.4 18.4 52.7 25 C 53 31.6 53 39.6 51.6 46.1',
+ 'C 50.2 52.6 48 58 44 62.5 C 40 67 34.1 70.8 26.3 70.8 C 18.5 70.8 12 67.1 7.6 62.5 C 3.2 57.9 .3 50.5 -3.1 44.5',
+ 'C -6.5 38.5 -10.7 34.7 -12.9 30.3 C -15.1 25.9 -12.5 21.2 -8.6 21.2 C -4.7 21.2 -1.3 25 1.4 30.9 Z',
  'M14 9 Q14.6 13 15.2 16 M29.8 8.1 Q30.5 11 30.8 15 M43 15 Q43.4 18 43.8 20']
 };
 const names={idle:'point',point:'point',favorite:'point',press:'push',scroll:'two',grab:'open',drag:'fist',disabled:'fist'};
@@ -2721,13 +2718,13 @@ cursor.setAttribute('aria-hidden','true');
 cursor.hidden=true;
 cursor.dataset.state='idle';
 cursor.innerHTML=`<div class="dc-glove">
- <svg class="dc-rays" viewBox="-40 -32 126 144" fill="none" stroke="#17202a" stroke-width="4.4" stroke-linecap="round">
-   <path d="M-17 9l-9 3 M-18 -3l-5 -1 M-11 -10l-6 -7 M-1 -14l-1 -6 M10 -12l4 -8 M18 -3l6 -3"/>
+ <svg class="dc-rays" viewBox="-40 -32 126 144" fill="none" stroke="#111115" stroke-width="4.25" stroke-linecap="round">
+   <path d="M-15 -4l-6 -3 M-9 -11l-4 -6 M0 -14v-7 M9 -11l4 -6 M15 -4l6 -3"/>
  </svg>
  <div class="dc-spring"><svg class="dc-svg" viewBox="-40 -32 126 144" stroke-linejoin="round" stroke-linecap="round" fill="#fff">
-  <path class="dc-sticker" stroke="#fff" stroke-width="15.3"/>
-  <path class="dc-ink" fill="white" stroke="#18181b" stroke-width="5.35"/>
-  <path class="dc-seams" stroke="#18181b" stroke-width="4.9" fill="none"/>
+  <path class="dc-sticker" stroke="#fff" stroke-width="13.8"/>
+  <path class="dc-ink" fill="white" stroke="#101014" stroke-width="4.15"/>
+  <path class="dc-seams" stroke="#101014" stroke-width="3.85" fill="none"/>
  </svg></div></div>`;
 const find=s=>cursor.querySelector(s),ink=find('.dc-ink'),outline=find('.dc-sticker'),seams=find('.dc-seams');
 const glove=find('.dc-spring'),rays=find('.dc-rays');
@@ -2756,6 +2753,11 @@ function shape(name){
 draw(coords);
 
 const root=document.documentElement;
+const workspace=document.getElementById('workspace');
+if(!workspace)return;
+// The chat page shares the highlighted sidebar item with Home.
+const onHome=()=>!workspace.hidden&&!document.querySelector('dialog[open]');
+let enabled=onHome();
 document.body.append(cursor);
 let active=false,x=0,y=0,press=null;
 let releaseTimer=0,scrollEnd=0,hoverFrame=0,ignoreClick=0,anim=0;
@@ -2768,18 +2770,18 @@ function effect(el,frames,options){
 function spring(type){
   if(reduce.matches)return;
   const frames={
-    down:[{transform:'none'},{transform:'rotate(3deg) scale(.89,.83)'}],
-    lift:[{transform:'rotate(3deg) scale(.89,.83)'},{offset:.50,transform:'rotate(-2.5deg) scale(1.05,1.07)'},{offset:.79,transform:'scale(.995,.986)'},{transform:'none'}],
+    down:[{transform:'none'},{transform:'rotate(1.6deg) scale(.994,.947)'}],
+    lift:[{transform:'rotate(1.6deg) scale(.994,.947)'},{offset:.42,transform:'rotate(-1.7deg) scale(1.005,1.023)'},{offset:.74,transform:'scale(.999,.996)'},{transform:'none'}],
     swipe:[{transform:'translateY(0)'},{offset:.45,transform:'translateY('+anim+'px)'},{transform:'translateY(0)'}]
   };
-  const duration=type==='down'?78:type==='lift'?216:188;
+  const duration=type==='down'?68:type==='lift'?205:188;
   effect(glove,frames[type],{duration,easing:'cubic-bezier(.22,.67,.34,1)',fill:type==='down'?'forwards':'none'});
 }
 function tickMarks(){
   // Short strokes spread from the pressed index finger only.
   effect(rays,[{opacity:0,transform:'scale(.46)'},{offset:.18,opacity:.96,transform:'scale(.73)'},
     {offset:.48,opacity:1,transform:'scale(1.03)'},{offset:.71,opacity:.76,transform:'scale(1.15)'},
-    {opacity:0,transform:'scale(1.24)'}],{duration:308,easing:'ease-out',delay:12});
+    {opacity:0,transform:'scale(1.24)'}],{duration:248,easing:'ease-out',delay:12});
 }
 function resetEffects(){
   clearTimeout(releaseTimer);releaseTimer=0;
@@ -2790,8 +2792,6 @@ function hide(reason='idle'){
   restWrist();resetEffects();clearTimeout(scrollEnd);scrollEnd=0;
 }
 function reveal(){
-  const modal=document.querySelector('dialog[open]')||document.body;
-  if(cursor.parentNode!==modal)modal.append(cursor);
   const flip=x>innerWidth-28,up=y>innerHeight-22;
   cursor.style.transform='translate3d('+x+'px,'+y+'px,0)'+(flip?' scaleX(-1)':'')+(up?' scaleY(-1)':'');
   if(cursor.hidden){
@@ -2816,7 +2816,7 @@ function show(state){
   shape(names[state]);
 }
 function refresh(el){
-  if(!active||!fine.matches||forced.matches)return;
+  if(!enabled||!active||!fine.matches||forced.matches)return;
   const item=classify(el);
   if(!press&&(item.state==='native'||item.state==='text')){
     if(!cursor.hidden||cursor.dataset.state!==item.state)hide(item.state);
@@ -2829,7 +2829,7 @@ function refresh(el){
   show(item.state);
 }
 function checkUnder(){
-  if(!active||press||hoverFrame)return;
+  if(!enabled||!active||press||hoverFrame)return;
   hoverFrame=requestAnimationFrame(()=>{
     hoverFrame=0;
     if(active&&!press)refresh(document.elementFromPoint(x,y));
@@ -2859,7 +2859,7 @@ function wrist(now){
   raf=requestAnimationFrame(wrist);
 }
 function locate(e){
-  if(e.type==='pointermove'&&active&&!press&&!reduce.matches){
+  if(enabled&&e.type==='pointermove'&&active&&!press&&!reduce.matches){
     const when=performance.now(),dt=Math.min(33,Math.max(6,when-moved));
     const dx=e.clientX-x,dy=e.clientY-y;
     if(dx||dy){
@@ -2937,6 +2937,7 @@ function track(e){
   if(!fineMouse(e)){if(active)stop();return}
   if(press&&e.type==='pointermove'&&!(e.buttons&1))finish(false);
   locate(e);
+  if(!enabled)return;
   if(press&&press.row&&e.type==='pointermove')dragOver();
   refresh(e.target);
 }
@@ -2944,7 +2945,9 @@ on('pointerover',track);
 on('pointermove',track);
 on('pointerdown',e=>{
   if(!fineMouse(e)){stop();return}
-  locate(e);clearTimeout(scrollEnd);scrollEnd=0;
+  locate(e);
+  if(!enabled)return;
+  clearTimeout(scrollEnd);scrollEnd=0;
   ignoreClick=0;
   const item=classify(e.target);
   if(e.button!==0||!e.isPrimary||item.state==='text'||item.state==='native'||item.state==='disabled'){
@@ -2956,10 +2959,11 @@ on('pointerdown',e=>{
   if(!item.row){spring('down');tickMarks()}
 });
 on('pointerup',e=>{
-  if(!press||press.id!==e.pointerId)return;
+  if(!enabled||!press||press.id!==e.pointerId)return;
   locate(e);reveal();if(press.dragged)dragOver();finish(true);
 });
 on('click',e=>{
+  if(!enabled)return;
   if(ignoreClick>performance.now()&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();ignoreClick=0}
   checkUnder();
 });
@@ -2979,7 +2983,7 @@ on('keydown',e=>{
   if(!['Shift','Alt','Control','Meta'].includes(e.key)&&!press)stop();
 });
 on('wheel',e=>{
-  if(!active||press||reduce.matches||e.ctrlKey||!e.deltaY||cursor.hidden)return;
+  if(!enabled||!active||press||reduce.matches||e.ctrlKey||!e.deltaY||cursor.hidden)return;
   if(!scrollEnd){
     anim=Math.sign(e.deltaY)*5;
     resetEffects();spring('swipe');show('scroll');
@@ -2993,7 +2997,20 @@ window.addEventListener('blur',stop);
 window.addEventListener('pagehide',stop);
 window.addEventListener('resize',checkUnder);
 for(const pref of [fine,forced,reduce])pref.addEventListener('change',stop);
-const observe=new MutationObserver(checkUnder);
+// Release native cursors immediately, even when navigation happens mid-press.
+// Keep only the last mouse position to restore the hand on a stationary return.
+const observe=new MutationObserver(()=>{
+  const next=onHome();
+  if(next===enabled)return;
+  enabled=next;
+  if(enabled){checkUnder();return}
+  finish(false);ignoreClick=0;
+  cancelAnimationFrame(hoverFrame);hoverFrame=0;
+  cancelAnimationFrame(poseFrame);poseFrame=0;
+  hide('native');
+  pose='point';coords=segments.point;draw(coords);
+});
+observe.observe(workspace,{attributes:true,attributeFilter:['hidden']});
 for(const popup of document.querySelectorAll('dialog'))observe.observe(popup,{attributes:true,attributeFilter:['open']});
 
 })();
